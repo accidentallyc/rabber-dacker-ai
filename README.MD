@@ -43,14 +43,19 @@ npx skills add accidentallyc/rabber-dacker-ai
 
 Add this to the setup script of your cloud environment
 
-For claude
+__For agents with instructions in cloude__
+
+[Copy](https://github.com/accidentallyc/rabber-dacker-ai/blob/master/skills/rabber-dacker/docs/persona.md) and paste into the instruction box
+
+
+__For claude (without using instructions)__
 ```sh
 mkdir -p ~/.claude
 curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs/heads/master/skills/rabber-dacker/docs/persona.md \
   >> ~/.claude/CLAUDE.md || true
 ```
 
-For codespaces and copilot - add this to your dotenv repo's setup script
+__For codespaces and copilot - add this to your dotenv repo's setup script__
 ```sh
 mkdir -p ~/.copilot
 curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs/heads/master/skills/rabber-dacker/docs/persona.md \
