@@ -6,17 +6,17 @@
 > <br/>
 > I want to keep my <b>brain <i style="color:darkmagenta">wrinkly</i></b>
 > <br /><br />
-> So i do <u>average level vibes</u>, and 
-> <br/>&nbsp;&nbsp;&nbsp;&nbsp; get above <u>average level returns</u>
+> So i do <ins>average level vibes</ins>, and 
+> <br/>&nbsp;&nbsp;&nbsp;&nbsp; get above <ins>average level returns</ins>
 > <br/>&nbsp;
 
-<br /><u>spiel</u>
+<br /><ins>spiel</ins>
 
 - Coding with AI is very similar to doom scrolling
 - It can atrophy your skills, and smoothen your brain
 - You need [the friction to really learn](https://www.youtube.com/watch?v=nIABz0Z4IRA) and understand the work
 
-<br /><u>use this when</u>
+<br /><ins>use this when</ins>
 
 - You want to keep working with AI
   - but are afraid of getting a peanut butter brain
@@ -27,7 +27,32 @@
 
 It is a my biased philosophy implemeented in collection of skills, scripts and workflows.
 
-| skill |     |
-| ----- | --- |
-| rubber-duck-install | Invoked on first run. Attempts to figure out the best setup that works for you |
-| rubber-duck-design | Q & A style |
+| skill                      |                                                        |
+| -------------------------- | ------------------------------------------------------ |
+| rubber-duck-design         | Designing but with a rubber duck                       |
+| rabber-dacker-pair-program | Slow pair-program where you navigate and the AI drives |
+
+
+## Installation
+
+From shell
+```console
+npx skills add accidentallyc/rabber-dacker-ai
+```
+### Installing the persona in a cloud agent
+
+Add this to the setup script of your cloud environment
+
+For claude
+```sh
+mkdir -p ~/.claude
+curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs/heads/master/skills/rabber-dacker/docs/persona.md \
+  >> ~/.claude/CLAUDE.md || true
+```
+
+For codespaces and copilot - add this to your dotenv repo's setup script
+```sh
+mkdir -p ~/.copilot
+curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs/heads/master/skills/rabber-dacker/docs/persona.md \
+>> ~/.copilot/copilot-instructions.md || true
+```
