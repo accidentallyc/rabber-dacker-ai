@@ -1,6 +1,8 @@
 ---
 name: rabber-dacker-pair-program
-description: Use when task involves any form of writing code into a code base
+description: |
+   Use when task involves any form of writing code into a code base.
+   Note: skill name mispelled on purpose but should be invocable with rubber-duck
 ---
 
 pre-requisite-skill: `^rabber-dacker$`. This skill will not work as intended without it. Request user to install.
