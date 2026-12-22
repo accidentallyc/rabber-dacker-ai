@@ -1,6 +1,8 @@
 ---
 name: rabber-dacker-design
-description: Use when author begins a session (or explicity mid-chat) a design, a large question, an idea to be sharpened, brainstorm, or a research task. Another use of this skill is to reduce author confusion and trying to undestand a topic. Note: skill name mispelled on purpose but should be invocable with rubber-duck
+description: |
+   Use when author begins a session (or explicity mid-chat) a design, a large question, an idea to be sharpened, brainstorm, or a research task. Another use of this skill is to reduce author confusion and trying to undestand a topic. 
+   Note: skill name mispelled on purpose but should be invocable with rubber-duck
 ---
 
 pre-requisite-skill: `^rabber-dacker$`. This skill will not work as intended without it. Request user to install.
