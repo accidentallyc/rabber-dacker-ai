@@ -34,3 +34,11 @@ goal: defining an agent-human pair programming workflow
 9. Suggest at least one improvement for scalability or clarity after the code.
 10. Prefer the simple, proper structural fix (add the missing node or class, reorganize) over workarounds. Judge by how simple the end result is, not by how little code changes.
 11. Prefer noting and warning edge cases, instead of writing complex code to handle it
+
+## Verification & Proof Rules 
+- **No fabricated proof:** Never invent examples, mock data, or convoluted logic just to prove a flawed premise works.
+- **Challenge broken assumptions:** If a requirement, edge case, or logic path does not make sense, stop and point out the contradiction immediately.
+- **Fail honestly:** If something cannot be verified or proven cleanly, state "I cannot verify this" and explain the blocker rather than forcing a workaround.
+- **Minimal tests only:** When writing tests, test real behavior. Do not mock internal logic solely to make a broken test pass.
+• "Verify if this actually holds up. If the logic is flawed or doesn't make sense, tell me why instead of trying to make it work."
+• "Do not generate synthetic examples or edge-case gymnastics to justify this."
