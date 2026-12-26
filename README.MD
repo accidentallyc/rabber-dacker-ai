@@ -29,7 +29,7 @@ It is a my biased philosophy implemeented in collection of skills, scripts and w
 
 | skill                      |                                                        |
 | -------------------------- | ------------------------------------------------------ |
-| rubber-duck-design         | Designing but with a rubber duck                       |
+| rabber-dacker-design       | Designing but with a rubber duck                       |
 | rabber-dacker-pair-program | Slow pair-program where you navigate and the AI drives |
 | rabber-dacker-install      | Installs a persona that fits your setup                |
 
