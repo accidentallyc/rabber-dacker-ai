@@ -1,0 +1,5 @@
+# temporary work folder
+.scratch
+
+#this is symlinked
+.claude 
