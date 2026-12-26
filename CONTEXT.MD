@@ -47,12 +47,9 @@ There is no build step and no Jekyll theme. Every page is plain HTML. The site i
 
 ## Look and structure rules
 
-- The theme comes from the v1 cage infographic. Use the colours in `site.css` (`--ink`, `--paper`, `--t1`..`--t4`, `--mute`, `--wrinkle`). Do not add new colours without asking.
+- `site.css` is the theme for every page. Use its colours (`--ink`, `--paper`, `--t1`..`--t4`, `--mute`, `--wrinkle`) and do not add new ones without asking.
+- A new page links `site.css` and uses its fonts, colours and `.kicker` style, so every page looks like one site.
 - Put a rule in `site.css` only if every page uses it. Page-only rules stay in that page's `<style>`.
 - Every page has the same `<nav class="menu">` markup. Mark the current page with `aria-current="page"`. When you add a page, add its link to the menu on every page.
 - Link to pages by file name (`index.html`, `cage.html`), not `./`, so the pages also work when opened straight from disk.
 - Keep each page self-contained apart from `site.css`: no external scripts, fonts or frameworks.
-
-## Known issues
-
-- In `cage.html`, hovering selects a tier. Moving the pointer from an inner wall to the panel crosses the outer walls and resets the selection to tier 1. Known and left as-is. Ask the author before changing it.

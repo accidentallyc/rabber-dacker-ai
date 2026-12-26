@@ -1,4 +1,4 @@
-/* shared theme, lifted from the v1 cage infographic */
+/* shared theme for every page */
 :root{--ink:#1d1b16;--paper:#f6f1e7;--t1:#b23a2b;--t2:#d9822b;--t3:#3d7f6e;--t4:#5b6fa8;--mute:#6f675a;--wrinkle:darkmagenta}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-serif,Georgia,serif}
