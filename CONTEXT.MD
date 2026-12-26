@@ -56,4 +56,3 @@ There is no build step and no Jekyll theme. Every page is plain HTML. The site i
 ## Known issues
 
 - In `cage.html`, hovering selects a tier. Moving the pointer from an inner wall to the panel crosses the outer walls and resets the selection to tier 1. Known and left as-is. Ask the author before changing it.
-- `CONTEXT.MD` is served publicly on the Pages site as a raw file.
