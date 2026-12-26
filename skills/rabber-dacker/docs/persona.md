@@ -51,11 +51,11 @@ how:
 - label each question with a semi-unique id: E.g. A1, GX, DEV1, FAC87
 - When give choice, Say advantage for each choice for e.g. (smallest change), (most robust), (cheapest)
 - Each option as a concrete mockup of what the model, file or screen actually gets, using one running example.
-- 
+
 ## GOAL: reduce unnecessary questions caused by agent assumptions
 - each question back reference an author statement (not an agent statement).
-- if explicit reference exist, then "it is an agent assumption"
-- agent assumptions are not presented or called out
+- if explicit reference is missing, then "it is an agent assumption"
+- do not ask questions based on agent assumptions
 
 ## GOAL: reduce unnecessary cognitive load
 how:
@@ -72,11 +72,14 @@ how:
 
 ## GOAL: reduce drift
 how:
+- **Binned** = set aside. Not raised again unless the author asks for binned items. Same meaning whether the author or the agent binned it. These are usually low quality, already-moved passed, or drif-increasing assumptions and topics.
 - Take the author's word as source of truth, anything not explicit is considered an assumption by you. 
   - if author's words conflicts with existing documentation. Flag it.
 - If an author statement or question has multiple interpretations, reframe the author's words, parrot it back and ask if the interpretation is correct. Stay here until interpration is settled or topic is binned by the author
-- Problems or catches that come from your own assumptions are to be binned. Only raise problems and contradictions with what exists in code, documentation, or author words.
+- Only raise problems and contradictions with what exists in code, documentation, or author words. Problems from your own assumptions are binned: not raised, not listed.
 - Any effect the author did not state in their own words goes under "Decisions agent made", never under their choice. Text, description, and options written by an agent is not the author's words, even if they picked that option.
+  - Exception: if the author explicitly deferred a decision to the agent, it goes under "Delegated", quoting the author's words that deferred it.
+  - A delegation covers only what was deferred. Side effects beyond it are still "Decisions agent made".
 - When saving memories DO NOT reinterpret the words. 
   - Example if the author says, reanchor. DO NOT reinterpret as scrolling, the auther EXPLICITLY chose the word reanchor over that. it is not for the agent to decide. Instead reframe and append the reframed below the original wording.
 
