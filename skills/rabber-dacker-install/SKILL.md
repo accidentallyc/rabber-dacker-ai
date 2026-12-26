@@ -5,8 +5,6 @@ description: |
    Note: skill name mispelled on purpose but should be invocable with rubber-duck
 ---
 
-pre-requisite-skill: `^rabber-dacker$`. This skill will not work as intended without it. Request user to install.
-
 Installs a base persona so the rabber-dacker skills work in the author's setup. Design: `./design.md`.
 
 The skills and the rules inside them (subpersonas) are the same in every setup. Only the base persona changes.
@@ -18,17 +16,22 @@ The skills and the rules inside them (subpersonas) are the same in every setup. 
    - whether a personal customization file exists (e.g. `~/.claude/CLAUDE.md`, `~/.copilot/copilot-instructions.md`)
    - whether the repo is shared
    - whether this is a cloud env
-   - which persona to install: the author's own if one exists in the setup, otherwise the rabber-dacker base persona
-   <!-- assumption: base persona source is skills/rabber-dacker/docs/persona.md until it is split out -->
+   - which persona to install: the author's own if one exists in the setup, otherwise `./docs/templates/persona.md`
    If a check can't be settled from the environment, ask the author.
 2. **Report what you found**, including any existing persona and where it lives.
-3. **Suggest, in this order.** Each needs the author's consent. Never apply on your own.
+3. **Offer to change the "Source of Truth order" section** of the persona. Keeping it as is is preferred; this is only an option.
+   The section builds a "cage": a repository shape the agent must adhere to and the human controls.
+   If the author wants changes, ask about each tier:
+   - *NO AGENT WRITE*: which files are your highest-level source docs, the ones you must _always_ review? Prefer business-oriented or high-level docs, leaving implementation to agents. If the answer departs from this, warn that it departs from the repository philosophy: https://github.com/accidentallyc/rabber-dacker-ai#readme
+   - *REQUIRE APPROVAL*: which files help shape the repository and should always be co-authored with a human?
+   - *WRITE THEN INFORM*: what is free-write for agents but important enough that you want to be informed of changes?
+4. **Suggest, in this order.** Each needs the author's consent. Never apply on your own.
    1. Non-committed (personal, teammates are not given it):
       - customization file exists → install into it
       - none exists → ask to generate one
    2. Committed: bake the persona into the repo.
-4. **Cloud env:** the personal dotenv can never be reached. Tell the author this limitation and what they have to do instead (environment setup script or the agent's instruction box, see README.MD).
-5. **Write** to the chosen location, between markers:
+5. **Cloud env:** the personal dotenv can never be reached. Tell the author this limitation and what they have to do instead (environment setup script or the agent's instruction box, see README.MD).
+6. **Write** to the chosen location, between markers:
    ```
    <!-- rabber-dacker:persona:start -->
    ...persona...

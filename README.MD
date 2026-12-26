@@ -59,9 +59,20 @@ curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs
   >> ~/.claude/CLAUDE.md || true
 ```
 
+
 __For codespaces and copilot - add this to your dotenv repo's setup script__
 ```sh
 mkdir -p ~/.copilot
 curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs/heads/master/skills/rabber-dacker/docs/persona.md \
 >> ~/.copilot/copilot-instructions.md || true
 ```
+
+
+## Design Philosophy
+
+- Some friction is important, introduce friction where it matters the most
+- The friction matters the most are at the overall design level, then implementation design, then lastly the code
+- Rabber Dacker has a preferred way of working
+  - A specific order of sources of truths ie. files that agents never touch -> files that agents have free reign over
+  - Build the repository cage then specifications
+  - Every change is co-worked with AI, not just reviewed

@@ -5,8 +5,6 @@ description: |
    Note: skill name mispelled on purpose but should be invocable with rubber-duck
 ---
 
-pre-requisite-skill: `^rabber-dacker$`. This skill will not work as intended without it. Request user to install.
-
 This skill defines an agent-human pair programming ruleset and worfklow.
 
 This pair-programming flow, the agent is the driver and the human is the navigator.
