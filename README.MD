@@ -31,6 +31,7 @@ It is a my biased philosophy implemeented in collection of skills, scripts and w
 | -------------------------- | ------------------------------------------------------ |
 | rubber-duck-design         | Designing but with a rubber duck                       |
 | rabber-dacker-pair-program | Slow pair-program where you navigate and the AI drives |
+| rabber-dacker-install      | Installs a persona that fits your setup                |
 
 
 ## Installation
@@ -39,11 +40,14 @@ From shell
 ```console
 npx skills add accidentallyc/rabber-dacker-ai
 ```
+
+Then run `/rabber-dacker-install` in your agent. It reads your setup and suggests where to install the persona.
+
 ### Installing the persona in a cloud agent
 
 Add this to the setup script of your cloud environment
 
-__For agents with instructions in cloude__
+__For agents with instructions in claude__
 
 [Copy](https://github.com/accidentallyc/rabber-dacker-ai/blob/master/skills/rabber-dacker/docs/persona.md) and paste into the instruction box
 
