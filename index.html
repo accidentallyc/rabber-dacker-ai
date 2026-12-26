@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabber Dacker AI</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  a{color:var(--t4)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  code,pre{font:13px ui-monospace,monospace;background:#ebe3d3;border-radius:4px}
+  code{padding:2px 6px}
+  pre{padding:14px 16px;overflow-x:auto;margin:10px 0}
+  section{padding:40px 0}
+  h2{font-size:30px;margin:.2em 0 .4em}
+
+  /* hero */
+  header{padding:56px 0 16px;position:relative}
+  h1{font-size:clamp(36px,7vw,72px);line-height:1;margin:.25em 0 .25em;letter-spacing:-.02em}
+  h1 em{color:var(--wrinkle);font-style:italic}
+  .lede{max-width:640px;font-size:21px;color:#3a352c}
+  .lede ins{text-decoration-color:var(--t1);text-decoration-thickness:2px}
+  .status{position:absolute;right:0;top:40px;font:600 13px/1.2 ui-monospace,monospace;background:var(--ink);color:var(--paper);padding:8px 10px;border-radius:8px;transform:rotate(3deg)}
+
+  /* spiel: three laws, like the cage page's laws row */
+  .laws{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .law{border-top:2px solid var(--ink);padding-top:12px}
+  .law b{display:block;font-size:20px;margin-bottom:4px}
+
+  /* who leads */
+  .seats{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .seat{border-left:4px solid var(--c);padding:4px 0 4px 20px}
+  .seat h3{margin:.1em 0 .2em;font-size:26px;color:var(--c)}
+  .seat .who{font:600 12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .ex{margin-top:16px;display:grid;gap:10px}
+  .ex div{padding:10px 12px;border-radius:8px;font-size:15px}
+  .ok{background:#e3efe7}.ok b{color:#2c6b4a}
+  .no{background:#f6e0dc}.no b{color:#9b2f22}
+
+  /* friction: bars shrink from design to code */
+  .friction{display:grid;gap:10px;margin:16px 0}
+  .bar{display:flex;align-items:center;gap:14px}
+  .bar i{display:block;height:28px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--c) 0 6px,color-mix(in srgb,var(--c) 55%,var(--paper)) 6px 9px)}
+  .bar span{font:700 12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  ul.plain{padding-left:20px}
+  ul.plain li{margin:6px 0}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .skill{background:color-mix(in srgb,var(--c) 8%,var(--paper));border:3px solid var(--c);border-radius:18px;padding:16px}
+  .skill code{background:var(--paper)}
+  .skill p{margin:.5em 0 0}
+
+  footer{padding:24px 0 64px;color:var(--mute);font-size:14px}
+  .duck{display:inline-block;animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+
+  @media(max-width:820px){
+    .laws,.seats,.skills{grid-template-columns:1fr}
+    .status{position:static;display:inline-block;margin-bottom:12px}
+  }
+</style>
+</head>
+<body>
+<nav class="menu">
+  <a href="index.html">rabber-dacker · ai</a>
+  <div class="links"><a href="index.html" aria-current="page">Home</a><a href="cage.html">The Cage</a></div>
+</nav>
+<div class="wrap">
+
+<header>
+  <div class="status">status: WIP</div>
+  <h1>I want to keep my brain <em>wrinkly</em>.</h1>
+  <p class="lede">So I do <ins>average level vibes</ins>, and get <ins>above average level returns</ins>.</p>
+</header>
+
+<section>
+  <div class="kicker">the spiel</div>
+  <div class="laws">
+    <div class="law"><b>AI coding is doom scrolling.</b>Coding with AI is very similar to doom scrolling.</div>
+    <div class="law"><b>Your brain smoothens.</b>Coding with AI can atrophy your skills and smoothen your brain.</div>
+    <div class="law"><b>Friction teaches.</b>You need <a href="https://www.youtube.com/watch?v=nIABz0Z4IRA">the friction to really learn</a> and understand the work.</div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">use this when</div>
+  <h2>You keep working with AI, but you lead.</h2>
+  <p>Use this if you are afraid of getting a peanut butter brain, or if you don't like the way AI leads conversations. You stay the navigator. The agent is the driver, the rubber duck and the code-monkey.</p>
+  <div class="seats">
+    <div class="seat" style="--c:var(--t1)">
+      <div class="who">human · navigator</div>
+      <h3>You 🧭</h3>
+      <p>You decide where the work goes, and you own the design and the source of truth.</p>
+    </div>
+    <div class="seat" style="--c:var(--t4)">
+      <div class="who">agent · driver</div>
+      <h3>The duck <span class="duck">🦆</span></h3>
+      <p>The duck drives, asks questions, and writes the code inside the lines you drew.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">design philosophy</div>
+  <h2>Friction where it matters most.</h2>
+  <p>Some friction is important. The friction matters most at the overall design level, then implementation design, then lastly the code.</p>
+  <div class="friction">
+    <div class="bar" style="--c:var(--t1)"><i style="width:70%"></i><span>overall design</span></div>
+    <div class="bar" style="--c:var(--t2)"><i style="width:45%"></i><span>implementation design</span></div>
+    <div class="bar" style="--c:var(--t3)"><i style="width:20%"></i><span>code</span></div>
+  </div>
+  <p>Rabber Dacker has a preferred way of working:</p>
+  <ul class="plain">
+    <li>Sources of truth follow a set order, from files that agents never touch to files that agents can write freely.</li>
+    <li>Build the repository <a href="cage.html">cage</a> first, then write the specifications.</li>
+    <li>Every change is worked on together with the AI, not just reviewed afterwards.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="kicker">what is this exactly?</div>
+  <h2>A biased philosophy, as skills.</h2>
+  <p>Rabber Dacker is a biased philosophy built into a collection of skills, scripts and workflows.</p>
+  <div class="skills">
+    <div class="skill" style="--c:var(--t1)"><code>rabber-dacker-design</code><p>Work through a design with a rubber duck.</p></div>
+    <div class="skill" style="--c:var(--t3)"><code>rabber-dacker-pair-program</code><p>Slow pair programming, where you navigate and the AI drives.</p></div>
+    <div class="skill" style="--c:var(--t4)"><code>rabber-dacker-install</code><p>Installs a persona that fits your setup.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">installation</div>
+  <h2>Get the duck.</h2>
+  <pre>npx skills add accidentallyc/rabber-dacker-ai</pre>
+  <p>Then run <code>/rabber-dacker-install</code> in your agent. It reads your setup and suggests where to install the persona.</p>
+  <p>For cloud agents, Codespaces and Copilot, see the <a href="https://github.com/accidentallyc/rabber-dacker-ai#installing-the-persona-in-a-cloud-agent">README</a>.</p>
+</section>
+
+<footer>
+  <a href="https://github.com/accidentallyc/rabber-dacker-ai">github.com/accidentallyc/rabber-dacker-ai</a>
+</footer>
+
+</div>
+</body>
+</html>

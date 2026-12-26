@@ -1,0 +1,15 @@
+/* shared theme for every page */
+:root{--ink:#1d1b16;--paper:#f6f1e7;--t1:#b23a2b;--t2:#d9822b;--t3:#3d7f6e;--t4:#5b6fa8;--mute:#6f675a;--wrinkle:darkmagenta}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-serif,Georgia,serif}
+.kicker{font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+/* site menu: same markup on index.html and cage.html */
+.menu{max-width:980px;margin:0 auto;padding:4px 24px 0;display:flex;flex-wrap:wrap;gap:0 20px;justify-content:space-between;align-items:center;font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
+/* 16px padding + 12px text = 44px tap target */
+.menu a{color:var(--mute);text-decoration:none;padding:16px 0}
+.menu a:hover{color:var(--ink)}
+.menu .links{display:flex;gap:20px}
+.menu [aria-current]{color:var(--ink);text-decoration:underline 2px var(--t1);text-underline-offset:5px}
+/* narrow phones: tighter tracking so brand and links stay on one line down to ~320px */
+@media(max-width:480px){.menu{letter-spacing:.1em;padding:4px 16px 0}}
