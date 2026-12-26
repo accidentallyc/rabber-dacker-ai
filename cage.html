@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabber Dacker · The Cage</title>
+<style>
+  :root{--ink:#1d1b16;--paper:#f6f1e7;--t1:#b23a2b;--t2:#d9822b;--t3:#3d7f6e;--t4:#5b6fa8;--mute:#6f675a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-serif,Georgia,serif}
+  header{max-width:980px;margin:0 auto;padding:48px 24px 8px}
+  .kicker{font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+  h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:.25em 0 .2em;letter-spacing:-.02em}
+  h1 em{color:var(--t1);font-style:italic}
+  .lede{max-width:640px;font-size:19px;color:#3a352c}
+  main{max-width:980px;margin:0 auto;padding:16px 24px 64px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+  @media(max-width:820px){main{grid-template-columns:1fr}}
+  .cage{position:relative;aspect-ratio:1;width:100%}
+  .ring{position:absolute;border-radius:18px;display:flex;justify-content:center;cursor:pointer;transition:transform .25s, box-shadow .25s;border:3px solid currentColor}
+  .ring span{font:700 12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding:10px 12px;background:var(--paper);margin-top:-12px;height:max-content;border-radius:6px}
+  .ring:hover,.ring.on{box-shadow:0 0 0 6px color-mix(in srgb,currentColor 18%,transparent)}
+  .r1{inset:0;color:var(--t1);background:repeating-linear-gradient(90deg,transparent 0 22px,color-mix(in srgb,var(--t1) 10%,transparent) 22px 25px)}
+  .r2{inset:12%;color:var(--t2);background:var(--paper)}
+  .r3{inset:24%;color:var(--t3);background:var(--paper)}
+  .r4{inset:36%;color:var(--t4);background:color-mix(in srgb,var(--t4) 8%,var(--paper));align-items:center}
+  .r4 span{margin:0}
+  .agent{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font-size:34px;pointer-events:none;animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translate(-50%,-62%)}}
+  .human{position:absolute;right:-6px;top:-18px;font:600 13px/1.2 ui-monospace,monospace;background:var(--ink);color:var(--paper);padding:8px 10px;border-radius:8px;transform:rotate(3deg)}
+  .panel{border-left:4px solid var(--c,var(--ink));padding:4px 0 4px 20px;min-height:360px}
+  .panel{position:relative;z-index:2}
+  .arrow{position:absolute;display:flex;align-items:center;color:var(--c);pointer-events:none}
+  .arrow::before{content:"";flex:none;border:9px solid transparent;border-right:12px solid currentColor;border-left:0}
+  .arrow::after{content:"";flex:1;height:4px;background:currentColor;box-shadow:0 0 0 2px var(--paper)}
+  .arrow.v{flex-direction:column}
+  .arrow.v::before{border:9px solid transparent;border-bottom:12px solid currentColor;border-top:0}
+  .arrow.v::after{width:4px;height:auto}
+  .panel h2{margin:.1em 0 .2em;font-size:30px;color:var(--c)}
+  .panel .who{font:600 12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  code{font:13px ui-monospace,monospace;background:#ebe3d3;padding:2px 6px;border-radius:4px}
+  .pat{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .ex{margin-top:16px;display:grid;gap:10px}
+  .ex div{padding:10px 12px;border-radius:8px;font-size:15px}
+  .ok{background:#e3efe7}.ok b{color:#2c6b4a}
+  .no{background:#f6e0dc}.no b{color:#9b2f22}
+  .laws{max-width:980px;margin:0 auto;padding:0 24px 72px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.laws{grid-template-columns:1fr}}
+  .law{border-top:2px solid var(--ink);padding-top:12px}
+  .law b{display:block;font-size:20px;margin-bottom:4px}
+  .hint{font:13px ui-monospace,monospace;color:var(--mute);margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">rabber-dacker · source of truth</div>
+  <h1>The human builds <em>the cage</em>.<br>The agent works inside it.</h1>
+  <p class="lede">Every file in a repo sits in a tier. The outer walls are the human's. The further in you go, the more the agent may touch. When two tiers disagree, the outer one wins.</p>
+</header>
+<main>
+  <div class="cage" id="cage">
+    <div class="ring r1" data-t="1"><span>1 · No agent write</span></div>
+    <div class="ring r2" data-t="2"><span>2 · Require approval</span></div>
+    <div class="ring r3" data-t="3"><span>3 · Write then inform</span></div>
+    <div class="ring r4" data-t="4"><span>4 · Free write</span></div>
+    <div class="agent">🦆</div>
+    <div class="human">human holds the key 🔑</div>
+  </div>
+  <section class="panel" id="panel"></section>
+</main>
+<section class="laws">
+  <div class="law"><b>Outer wins.</b>A higher tier always wins a disagreement. Lower tiers must abide by it.</div>
+  <div class="law"><b>Same tier? Flag it.</b>Two files of the same rank disagree: the agent raises it, never picks.</div>
+  <div class="law"><b>Strictest match.</b>A file takes the most authoritative tier its path matches. <code>core/docs/limits.md</code> is tier 1.</div>
+</section>
+<script>
+const T={
+ 1:{c:'var(--t1)',name:'No agent write',who:'human-owned walls',pats:['docs/**.md','*.feature','models/**'],
+    body:'The highest-level source docs. Business oriented, always reviewed by the human. The agent writes here only on an official request: the words <i>confirm</i> or <i>request</i> plus <i>update source of truth doc</i>. If something here is stale or conflicting, the agent flags it.',
+    ok:'Code allows 60-day refunds, <code>docs/refunds.md</code> says 30. Agent builds to 30 and flags the mismatch.',
+    no:'Agent "fixes" <code>docs/refunds.md</code> to say 60 so it matches the code.'},
+ 2:{c:'var(--t2)',name:'Require approval',who:'co-authored',pats:['core/**','*.steps.feature.*'],
+    body:'The code that shapes the repo. Always co-authored: the human gave a design, wrote pseudocode, or started the task. The agent uses it, never circumvents it, and asks before writing to it.',
+    ok:'Needs token checks, calls <code>core/auth</code>. Something is missing in core, so it asks first.',
+    no:'Slips a "small" helper into <code>core/payments</code> without asking, because it was quicker.'},
+ 3:{c:'var(--t3)',name:'Write then inform',who:'agent writes, human hears',pats:['unit tests'],
+    body:'Free for the agent to write, but important enough that the human is told: a summary of which tests changed, were added or removed. Not their contents.',
+    ok:'"Updated 2 tests in refund.test, added 1 for the 30-day edge."',
+    no:'A test fails, the agent edits its expected value to match and says nothing.'},
+ 4:{c:'var(--t4)',name:'Free write',who:'the agent\'s room',pats:['everything else'],
+    body:'Everything not matched above. The agent writes freely and needs no approval. The code here is disposable: rewrite it when it stops matching the outer walls.',
+    ok:'Agent rewrites <code>src/api/refund.ts</code> to follow the doc.',
+    no:'Treating code here as precedent over <code>docs/</code>.'}
+};
+const panel=document.getElementById('panel'),rings=[...document.querySelectorAll('.ring')];
+function show(t){const d=T[t];rings.forEach(r=>r.classList.toggle('on',r.dataset.t==t));
+ panel.style.setProperty('--c',d.c);
+ panel.innerHTML=`<div class="who">tier ${t} · ${d.who}</div><h2>${d.name}</h2>
+ <div class="pat">${d.pats.map(p=>`<code>${p}</code>`).join('')}</div><p>${d.body}</p>
+ <div class="ex"><div class="ok"><b>✓ follows</b> · ${d.ok}</div><div class="no"><b>✗ violates</b> · ${d.no}</div></div>
+ <div class="hint">hover or tap any wall of the cage</div><div class="arrow"></div>`;
+ const ring=rings.find(r=>r.dataset.t==t).getBoundingClientRect(),cage=document.getElementById('cage').getBoundingClientRect(),pt=panel.getBoundingClientRect(),a=panel.querySelector('.arrow');
+ // wall line sits 1.5px inside the ring's edge (3px border)
+ if(pt.left>cage.right){const L=ring.right-1.5-pt.left;Object.assign(a.style,{left:L+'px',width:-L+'px',height:'18px',top:(cage.top+cage.height/2-pt.top-9)+'px'})}
+ else{a.classList.add('v');const T=ring.bottom-1.5-pt.top;Object.assign(a.style,{top:T+'px',height:-T+'px',width:'18px',left:(cage.left+cage.width/2-pt.left-9)+'px'})}
+}
+rings.forEach(r=>r.addEventListener('click',e=>{e.stopPropagation();show(r.dataset.t)}));
+rings.forEach(r=>r.addEventListener('mouseenter',()=>show(r.dataset.t)));
+show(1);
+addEventListener('resize',()=>show(document.querySelector('.ring.on').dataset.t));
+</script>
+</body>
+</html>
