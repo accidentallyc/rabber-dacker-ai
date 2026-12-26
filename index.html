@@ -63,14 +63,23 @@
     .laws,.seats,.skills{grid-template-columns:1fr}
     .status{position:static;display:inline-block;margin-bottom:12px}
   }
+  /* site menu: same markup on index.html and cage.html */
+  .menu{max-width:980px;margin:0 auto;padding:20px 24px 0;display:flex;justify-content:space-between;align-items:center;font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
+  .menu a{color:var(--mute);text-decoration:none}
+  .menu a:hover{color:var(--ink)}
+  .menu .links{display:flex;gap:20px}
+  .menu [aria-current]{color:var(--ink);border-bottom:2px solid var(--t1);padding-bottom:3px}
 </style>
 </head>
 <body>
+<nav class="menu">
+  <a href="index.html">rabber-dacker · ai</a>
+  <div class="links"><a href="index.html" aria-current="page">Home</a><a href="cage.html">The Cage</a></div>
+</nav>
 <div class="wrap">
 
 <header>
   <div class="status">status: WIP</div>
-  <div class="kicker">rabber-dacker · ai</div>
   <h1>I want to keep my brain <em>wrinkly</em>.</h1>
   <p class="lede">So I do <ins>average level vibes</ins>, and get <ins>above average level returns</ins>.</p>
 </header>

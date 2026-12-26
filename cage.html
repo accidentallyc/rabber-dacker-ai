@@ -48,9 +48,19 @@
   .law{border-top:2px solid var(--ink);padding-top:12px}
   .law b{display:block;font-size:20px;margin-bottom:4px}
   .hint{font:13px ui-monospace,monospace;color:var(--mute);margin-top:10px}
+  /* site menu: same markup on index.html and cage.html */
+  .menu{max-width:980px;margin:0 auto;padding:20px 24px 0;display:flex;justify-content:space-between;align-items:center;font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
+  .menu a{color:var(--mute);text-decoration:none}
+  .menu a:hover{color:var(--ink)}
+  .menu .links{display:flex;gap:20px}
+  .menu [aria-current]{color:var(--ink);border-bottom:2px solid var(--t1);padding-bottom:3px}
 </style>
 </head>
 <body>
+<nav class="menu">
+  <a href="index.html">rabber-dacker · ai</a>
+  <div class="links"><a href="index.html">Home</a><a href="cage.html" aria-current="page">The Cage</a></div>
+</nav>
 <header>
   <div class="kicker">rabber-dacker · source of truth</div>
   <h1>The human builds <em>the cage</em>.<br>The agent works inside it.</h1>
