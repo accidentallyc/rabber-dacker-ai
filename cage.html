@@ -98,15 +98,18 @@ function show(t){const d=T[t];rings.forEach(r=>r.classList.toggle('on',r.dataset
  panel.innerHTML=`<div class="who">tier ${t} · ${d.who}</div><h2>${d.name}</h2>
  <div class="pat">${d.pats.map(p=>`<code>${p}</code>`).join('')}</div><p>${d.body}</p>
  <div class="ex"><div class="ok"><b>✓ follows</b> · ${d.ok}</div><div class="no"><b>✗ violates</b> · ${d.no}</div></div>
- <div class="hint">hover or tap any wall of the cage</div><div class="arrow"></div>`;
+ <div class="hint">hover a wall to preview · click or tap to pin</div><div class="arrow"></div>`;
  const ring=rings.find(r=>r.dataset.t==t).getBoundingClientRect(),cage=document.getElementById('cage').getBoundingClientRect(),pt=panel.getBoundingClientRect(),a=panel.querySelector('.arrow');
  // wall line sits 1.5px inside the ring's edge (3px border)
  if(pt.left>cage.right){const L=ring.right-1.5-pt.left;Object.assign(a.style,{left:L+'px',width:-L+'px',height:'18px',top:(cage.top+cage.height/2-pt.top-9)+'px'})}
  else{a.classList.add('v');const T=ring.bottom-1.5-pt.top;Object.assign(a.style,{top:T+'px',height:-T+'px',width:'18px',left:(cage.left+cage.width/2-pt.left-9)+'px'})}
 }
-rings.forEach(r=>r.addEventListener('click',e=>{e.stopPropagation();show(r.dataset.t)}));
+// hover previews, click pins; leaving the cage returns to the pinned tier
+let pinned=1;
+rings.forEach(r=>r.addEventListener('click',e=>{e.stopPropagation();pinned=r.dataset.t;show(pinned)}));
 rings.forEach(r=>r.addEventListener('mouseenter',()=>show(r.dataset.t)));
-show(1);
+document.getElementById('cage').addEventListener('mouseleave',()=>show(pinned));
+show(pinned);
 addEventListener('resize',()=>show(document.querySelector('.ring.on').dataset.t));
 </script>
 </body>
