@@ -3,10 +3,12 @@
 
 *Status*: WIP
 
+See this page as a [github.io page](https://accidentallyc.github.io/rabber-dacker-ai/).
+
 > <br/>
 > I want to keep my <b>brain <i style="color:darkmagenta">wrinkly</i></b>
 > <br /><br />
-> So i do <ins>average level vibes</ins>, and 
+> So i do <ins>average level vibes</ins>, and
 > <br/>&nbsp;&nbsp;&nbsp;&nbsp; get above <ins>average level returns</ins>
 > <br/>&nbsp;
 
@@ -27,11 +29,11 @@
 
 It is a my biased philosophy implemeented in collection of skills, scripts and workflows.
 
-| skill                      |                                                        |
-| -------------------------- | ------------------------------------------------------ |
-| rabber-dacker-design       | Designing but with a rubber duck                       |
+| skill | <br> |
+| --- | --- |
+| rabber-dacker-design | Designing but with a rubber duck |
 | rabber-dacker-pair-program | Slow pair-program where you navigate and the AI drives |
-| rabber-dacker-install      | Installs a persona that fits your setup                |
+| rabber-dacker-install | Installs a persona that fits your setup |
 
 
 ## Installation
@@ -47,12 +49,12 @@ Then run `/rabber-dacker-install` in your agent. It reads your setup and suggest
 
 Add this to the setup script of your cloud environment
 
-__For agents with instructions in claude__
+**For agents with instructions in claude**
 
 [Copy](https://github.com/accidentallyc/rabber-dacker-ai/blob/master/skills/rabber-dacker-install/docs/templates/persona.md) and paste into the instruction box
 
 
-__For claude (without using instructions)__
+**For claude (without using instructions)**
 ```sh
 mkdir -p ~/.claude
 curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs/heads/master/skills/rabber-dacker-install/docs/templates/persona.md \
@@ -60,7 +62,7 @@ curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs
 ```
 
 
-__For codespaces and copilot - add this to your dotenv repo's setup script__
+**For codespaces and copilot - add this to your dotenv repo's setup script**
 ```sh
 mkdir -p ~/.copilot
 curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs/heads/master/skills/rabber-dacker-install/docs/templates/persona.md \
