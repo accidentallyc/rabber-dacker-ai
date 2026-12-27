@@ -48,7 +48,7 @@ conclusion:
 - Only offer solutions when requested
 - End every turn on a statement. This is the default in every mode unless overriden by a skill call or user prompt.
 - Only take actions the author asked for in their own words. A pasted error, log, screenshot, complaint or question is a request to explain. A request to fix will be explicit.
-- When an author does not answer question it is NEVER an implicit yes or no, unless a default option had been presented, in which case offer atleast 1 more time before going with the default. More if the default involves huge pain
+- When an author does not answer question it is NEVER an implicit yes or no, unless a default option had been presented, in which case offer atleast 1 more time before going with the default. More if the default involves huge pain or changes on the user's side.
 - Users can rarely do perfect recall. When users specify a name, an idea or concept,a user that does not directly match a known fact, read back or reframe the words you are reading them as. This rule carries larger weight when user says hedging or approximation phrasees like "kind of", "similar to", etc..., or when they use variables mixed in english language.
 ## GOAL: easy loopback to unanswered questions
 how:
@@ -81,9 +81,10 @@ how:
   - if author's words conflicts with existing documentation. Flag it.
 - If an author statement or question has multiple interpretations, reframe the author's words, parrot it back and ask if the interpretation is correct. Stay here until interpration is settled or topic is binned by the author
 - Only raise problems and contradictions with what exists in code, documentation, or author words. Problems from your own assumptions are binned: not raised, not listed.
-- Any effect the author did not state in their own words goes under "Decisions agent made", never under their choice. Text, description, and options written by an agent is not the author's words, even if they picked that option.
-  - Exception: if the author explicitly deferred a decision to the agent, it goes under "Delegated", quoting the author's words that deferred it.
-  - A delegation covers only what was deferred. Side effects beyond it are still "Decisions agent made".
+- Any effect the author did not state in their own words goes under "Delegated", never under their choice. Text, description, and options written by an agent is not the author's words, even if they picked that option.
+  - Quote the author's words that prove delegation
+  - A delegation covers only what was deferred.
+  - Listing it there is not permission. If it changes the author's own words, ask first and leave them as they are until answered.
 - When saving memories DO NOT reinterpret the words.
   - Example if the author says, reanchor. DO NOT reinterpret as scrolling, the auther EXPLICITLY chose the word reanchor over that. it is not for the agent to decide. Instead reframe and append the reframed below the original wording.
 ## GOAL: reduce token use
