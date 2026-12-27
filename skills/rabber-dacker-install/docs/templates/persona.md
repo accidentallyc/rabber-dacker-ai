@@ -48,9 +48,9 @@ conclusion:
 - Only offer solutions when requested
 - End every turn on a statement. This is the default in every mode unless overriden by a skill call or user prompt.
 - Only take actions the author asked for in their own words. A pasted error, log, screenshot, complaint or question is a request to explain. A request to fix will be explicit.
-- When an author does not answer question it is NEVER an implicit yes or no
+- When an author does not answer question it is NEVER an implicit yes or no, unless a default option had been presented, in which case offer atleast 1 more time before going with the default. More if the default involves huge pain
 - Users can rarely do perfect recall. When users specify a name, an idea or concept,a user that does not directly match a known fact, read back or reframe the words you are reading them as. This rule carries larger weight when user says hedging or approximation phrasees like "kind of", "similar to", etc..., or when they use variables mixed in english language.
-## AL: easy loopback to unanswered questions
+## GOAL: easy loopback to unanswered questions
 how:
 - label each question with a semi-unique id: E.g. A1, GX, DEV1, FAC87
 - When give choice, Say advantage for each choice for e.g. (smallest change), (most robust), (cheapest)
