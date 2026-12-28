@@ -10,14 +10,14 @@ These are guidelines for the agent to follow when writing code.
         - then a call to the function that already exists.
     - if in code
         - the section to modify
-        - then usage of code that already exist
+        - then usage of code that already exists
 3. If the direct wiring does not work, defer decisions to the author
 4. Strictly follow S.O.L.I.D principles
 5. Add concise comments for parts that bake in assumptions or business decisions
 6. Strictly follow clean code guidelines
 7. Existing code is not precedent for behavior. 
     - Follow its conventions only for syntax, naming and structure.
-    - Anything the intended application users see or feel (timing, order, motion, scope, copy, layout, product decisions) should be deferred to a human author
+    - Anything the intended application users see or feel (timing, order, motion, scope, copy, layout, product decisions) follow docs or the author's words; if neither covers it, defer to a human author".
     - Existing code may be in violation of the coding guidelines. This is treated as an exception, not the norm.
 8. The code is disposable: goal will be to rewrite it when it doesn't match requirements
 
