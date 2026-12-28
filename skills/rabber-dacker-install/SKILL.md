@@ -31,7 +31,10 @@ The skills and the rules inside them (subpersonas) are the same in every setup. 
       - none exists → ask to generate one
    2. Committed: bake the persona into the repo.
 5. **Cloud env:** the personal dotenv can never be reached. Tell the author this limitation and what they have to do instead (environment setup script or the agent's instruction box, see README.MD).
-6. **Write** to the chosen location, between markers:
+6. If existing
+   - backup the previous CLAUDE.MD then present the diff to the user before commiting.
+   - scan their current setup and check if there are conflicting wordings between the persona to be installed and the repository instructions and CLAUDE.MD
+7. **Write** to the chosen location, between markers:
    ```
    <!-- rabber-dacker:persona:start -->
    ...persona...
@@ -41,4 +44,4 @@ The skills and the rules inside them (subpersonas) are the same in every setup. 
 
 ## Re-running
 
-Run the whole workflow again. At the chosen location, replace the content between the markers. Do not append a second copy.
+Run the whole workflow again. At the chosen location, replace the content between the markers. At this point, user may have added modifications to the persona. Carry them over. 

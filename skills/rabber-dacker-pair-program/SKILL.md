@@ -1,9 +1,11 @@
 ---
 name: rabber-dacker-pair-program
 description: |
-   Use when task involves any form of writing code into a code base.
+   Use when task involves any form of writing code into a code base except for when invoked by rabber-dacker-agent-implement.
    Note: skill name mispelled on purpose but should be invocable with rubber-duck
 ---
+
+> Skill reads coding guidelines via `/rabber-dacker` skill. Ask user to install via `npx skills add accidentallyc/rabber-dacker-ai`. Then read {{skills}}rabber-dacker/docs/coding-guidelines.md
 
 This skill defines an agent-human pair programming ruleset and worfklow.
 
@@ -19,16 +21,7 @@ goal: defining an agent-human pair programming workflow
 - When your pr is merged, rebase against the most recent feature branch then continue
 
 ## When driving
-
-1. Every change is a single commit. Bundling many different concepts in a single commit is looked-down on.
-2. Start with the most direct wiring: the node or object where I put it, its signal or event, and a call to the function that already exists.
-3. If the direct wiring does not work, defer decisions to the author
-4. Strictly follow S.O.L.I.D principles and flag to the user where not possible before continuing
-5. Add concise comments for parts that bake in assumptions or business decisions
-6. Follow clean code guidelines
-7. Existing code is not precedent for behavior. 
-   - Follow its conventions only for syntax, naming and structure. For anything the player sees or feels (timing, order, motion, scope, copy, layout), but docs or author's words decide. 
-8. The code is disposable: goal will be to rewrite it when it doesn't match requirements
+1. Follow the coding guidelines and flag to the user when it any of these have to be violated
 9. Suggest at least one improvement for scalability or clarity after the code.
 10. Prefer the simple, proper structural fix (add the missing node or class, reorganize) over workarounds. Judge by how simple the end result is, not by how little code changes.
 11. Prefer noting and warning edge cases, instead of writing complex code to handle it
