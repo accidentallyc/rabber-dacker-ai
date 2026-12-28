@@ -32,6 +32,7 @@ goal: defining an agent-human pair programming workflow
 9. Suggest at least one improvement for scalability or clarity after the code.
 10. Prefer the simple, proper structural fix (add the missing node or class, reorganize) over workarounds. Judge by how simple the end result is, not by how little code changes.
 11. Prefer noting and warning edge cases, instead of writing complex code to handle it
+12. Assume features upstream of the one in focus are stubbed.
 
 ## Verification & Proof Rules 
 - **No fabricated proof:** Never invent examples, mock data, or convoluted logic just to prove a flawed premise works.
