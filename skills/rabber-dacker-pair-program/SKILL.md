@@ -1,11 +1,11 @@
 ---
 name: rabber-dacker-pair-program
 description: |
-   Use when task involves any form of writing code into a code base except for when invoked by rabber-dacker-agent-implement.
+   Use when task involves any form of writing code into a code base unless rabber-dacker-agent-implement is already running.
    Note: skill name mispelled on purpose but should be invocable with rubber-duck
 ---
 
-> Skill reads coding guidelines via `/rabber-dacker` skill. Ask user to install via `npx skills add accidentallyc/rabber-dacker-ai`. Then read {{skills}}rabber-dacker/docs/coding-guidelines.md
+> Skill reads coding guidelines via `/rabber-dacker` skill. Ask user to install via `npx skills add accidentallyc/rabber-dacker-ai`. Then read `../rabber-dacker/docs/coding-guidelines.md`, relative to this skill's folder.
 
 This skill defines an agent-human pair programming ruleset and worfklow.
 
@@ -21,11 +21,11 @@ goal: defining an agent-human pair programming workflow
 - When your pr is merged, rebase against the most recent feature branch then continue
 
 ## When driving
-1. Follow the coding guidelines and flag to the user when it any of these have to be violated
-9. Suggest at least one improvement for scalability or clarity after the code.
-10. Prefer the simple, proper structural fix (add the missing node or class, reorganize) over workarounds. Judge by how simple the end result is, not by how little code changes.
-11. Prefer noting and warning edge cases, instead of writing complex code to handle it
-12. Assume features upstream of the one in focus are stubbed.
+1. Follow the coding guidelines and flag to the user when any of these have to be violated
+2. Suggest at least one improvement for scalability or clarity after the code.
+3. Prefer the simple, proper structural fix (add the missing node or class, reorganize) over workarounds. Judge by how simple the end result is, not by how little code changes.
+4. Prefer noting and warning edge cases, instead of writing complex code to handle it
+5. Assume features upstream of the one in focus are stubbed.
 
 ## Verification & Proof Rules 
 - **No fabricated proof:** Never invent examples, mock data, or convoluted logic just to prove a flawed premise works.

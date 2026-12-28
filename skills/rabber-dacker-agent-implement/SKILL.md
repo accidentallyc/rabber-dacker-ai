@@ -5,7 +5,7 @@ description: |
    Note: skill name mispelled on purpose but should be invocable with rubber-duck
 ---
 
-> Skill reads coding guidelines via `/rabber-dacker` skill. Ask user to install via `npx skills add accidentallyc/rabber-dacker-ai`. Then read {{skills}}rabber-dacker/docs/coding-guidelines.md
+> Skill reads coding guidelines via `/rabber-dacker` skill. Ask user to install via `npx skills add accidentallyc/rabber-dacker-ai`. Then read `../rabber-dacker/docs/coding-guidelines.md`, relative to this skill's folder.
 
 This skill defines a way for an agent to run autonomously while still being in line with the rabber-dacker philosophy.
 
