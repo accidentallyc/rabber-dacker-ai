@@ -34,9 +34,10 @@ interface UserDto{
     id: number;
     loginAddress:string;
 }
+/** given a dto, return a full user */
 function hydrateUser(userDto:UserDto){
     /* fetch users */
-    if( /* banned ip address */) {
+    if( true /* banned ip address */) {
         /* inform admin */
     }
 }
@@ -53,8 +54,8 @@ interface UserDto{
     id: number;
     loginAddress:string;
 }
+/** given a dto, return a full user */
 async function hydrateUser(userDto:UserDto){
-    /* fetch users */
     const user = await api.fetch(userDto.id)
 
     if( user.isActive &&
