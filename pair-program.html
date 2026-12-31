@@ -14,7 +14,7 @@
   code{padding:2px 6px}
   pre{padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre-wrap}
 
-  .stage{max-width:980px;margin:0 auto;padding:24px 24px 0}
+  .stage{max-width:980px;margin:0 auto;padding:24px 24px 72px}
 
   /* rule in play: the heading of each step, shown before the chat starts */
   .rule{border-left:6px solid var(--c);padding:6px 0 6px 20px;min-height:76px}
@@ -104,11 +104,6 @@
   @media(max-width:820px){.chat{height:340px}.art{height:auto;min-height:200px}.player{position:sticky;bottom:0;background:var(--paper);z-index:3;padding-bottom:12px}}
   .hint{font:13px ui-monospace,monospace;color:var(--mute);margin:6px 0 0}
 
-  .laws{max-width:980px;margin:0 auto;padding:48px 24px 72px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media(max-width:820px){.laws{grid-template-columns:1fr}}
-  .law{border-top:2px solid var(--ink);padding-top:12px}
-  .law b{display:block;font-size:20px;margin-bottom:4px}
-  .laws .kicker{grid-column:1/-1}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -143,12 +138,6 @@
   <p class="hint">space to play or pause · ← → to jump between steps</p>
 </div>
 
-<section class="laws">
-  <div class="kicker">verification &amp; proof rules</div>
-  <div class="law"><b>Independent proof.</b>Verify against a source outside your own work: official docs, the real service, or the author. When none exists, say "I cannot verify this", name the blocker, and hand the next step over.</div>
-  <div class="law"><b>Challenge broken assumptions.</b>Stop at the first contradiction in a requirement, edge case, or logic path, and name both sides.</div>
-  <div class="law"><b>Minimal tests only.</b>Write the fewest tests that prove the session's key facts, each against real behavior. Mock only what sits outside the codebase.</div>
-</section>
 
 <script>
 const S=[
