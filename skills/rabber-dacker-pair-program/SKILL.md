@@ -29,6 +29,7 @@ This pair-programming flow, the agent is the driver and the human is the navigat
    - design: html page, prototype, penpot design
    - coding: a PR, a commit, or a writeup
 4. Build it, make it, talk about it.
+5. Repeat until author is content or if a goal was achieved (had one been set by the author)
 
 ## When driving
 1. Follow the coding guidelines and flag to the user when any of these have to be violated
