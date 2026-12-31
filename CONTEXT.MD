@@ -10,6 +10,7 @@ The site explains what the repo is for: why it exists and who it is for. It is n
 | ------------ | ------------------------------------------------------------------------------------ |
 | `index.html` | Landing page. Its words come from `README.MD` on `master`                            |
 | `cage.html`  | Interactive infographic of the Source of Truth order (the "cage")                    |
+| `pair-program.html` | Step-through pretend session showing how pair programming works                |
 | `site.css`   | Shared theme (colours, body, `.kicker`) and the menu styles                          |
 | `CONTEXT.MD` | This file                                                                            |
 
@@ -27,6 +28,7 @@ There is no build step and no Jekyll theme. Every page is plain HTML. The site i
 | what is this + skill cards    | `README.MD` "What is this exactly?" table, names checked against `skills/*/SKILL.md` `name:` |
 | installation                  | `README.MD` "Installation" (first command and the install skill only)        |
 | `cage.html` tiers             | "Source of Truth order" in `skills/rabber-dacker-install/docs/templates/persona.md` |
+| `pair-program.html` steps and rules | "When coding on a feature", "When driving" and "Verification & Proof Rules" in `skills/rabber-dacker-pair-program/SKILL.md`. The scenario (checkout tax) is made up |
 
 `master` is the source of truth. If the page and `master` disagree, `master` wins.
 
@@ -51,5 +53,5 @@ There is no build step and no Jekyll theme. Every page is plain HTML. The site i
 - A new page links `site.css` and uses its fonts, colours and `.kicker` style, so every page looks like one site.
 - Put a rule in `site.css` only if every page uses it. Page-only rules stay in that page's `<style>`.
 - Every page has the same `<nav class="menu">` markup. Mark the current page with `aria-current="page"`. When you add a page, add its link to the menu on every page.
-- Link to pages by file name (`index.html`, `cage.html`), not `./`, so the pages also work when opened straight from disk.
+- Link to pages by file name (`index.html`, `cage.html`, `pair-program.html`), not `./`, so the pages also work when opened straight from disk.
 - Keep each page self-contained apart from `site.css`: no external scripts, fonts or frameworks.

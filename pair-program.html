@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabber Dacker · Pair Program</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  header{max-width:980px;margin:0 auto;padding:48px 24px 8px}
+  h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:.25em 0 .2em;letter-spacing:-.02em}
+  h1 em{color:var(--t3);font-style:italic}
+  .lede{max-width:640px;font-size:19px;color:#3a352c}
+  code{font:13px ui-monospace,monospace;background:#ebe3d3;padding:2px 6px;border-radius:4px}
+
+  /* step chips */
+  .steps{max-width:980px;margin:0 auto;padding:16px 24px 0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .step{all:unset;cursor:pointer;border-top:4px solid color-mix(in srgb,var(--c) 30%,var(--paper));padding:8px 2px 4px;font:600 11px/1.3 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .step b{display:block;font-size:20px;letter-spacing:0;color:var(--ink)}
+  .step:hover,.step:focus-visible{color:var(--ink)}
+  .step.done{border-top-color:var(--c)}
+  .step[aria-current]{border-top-color:var(--c);color:var(--c)}
+  .step[aria-current] b{color:var(--c)}
+  @media(max-width:620px){.steps{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.step span{display:none}}
+
+  main{max-width:980px;margin:0 auto;padding:24px 24px 48px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+  @media(max-width:820px){main{grid-template-columns:1fr}}
+
+  /* git graph */
+  .graph svg{width:100%;height:auto;display:block;overflow:visible}
+  .graph text{font:600 11px ui-monospace,monospace;letter-spacing:.06em;fill:var(--mute)}
+  .graph .g{opacity:.15;transition:opacity .3s}
+  .graph .g.done{opacity:.55}
+  .graph .g.now{opacity:1}
+  .graph .g.now text{fill:var(--ink)}
+  .seats{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .seat{font:600 12px/1.2 ui-monospace,monospace;padding:8px 10px;border-radius:8px}
+  .seat.you{background:var(--ink);color:var(--paper);transform:rotate(-2deg)}
+  .seat.duck{background:color-mix(in srgb,var(--t3) 14%,var(--paper));color:var(--t3);border:2px solid var(--t3);transform:rotate(2deg)}
+  .nav{display:flex;gap:10px;margin-top:24px}
+  .nav button{all:unset;cursor:pointer;font:600 12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--ink);border-radius:8px;padding:12px 14px}
+  .nav button:hover{background:var(--ink);color:var(--paper)}
+  .nav button:disabled{opacity:.3;cursor:default;background:none;color:var(--ink)}
+  .hint{font:13px ui-monospace,monospace;color:var(--mute);margin-top:10px}
+
+  /* transcript panel */
+  .panel{border-left:4px solid var(--c,var(--ink));padding:4px 0 4px 20px;min-height:420px}
+  .panel .who{font:600 12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .panel h2{margin:.1em 0 .4em;font-size:30px;color:var(--c)}
+  .chat{display:grid;gap:10px}
+  .msg{max-width:92%;padding:10px 12px;border-radius:12px;font-size:15px;animation:in .3s ease-out both}
+  .msg small{display:block;font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;opacity:.75}
+  .msg.you{justify-self:end;background:var(--ink);color:var(--paper);border-bottom-right-radius:3px}
+  .msg.you code{background:#3a352c;color:var(--paper)}
+  .msg.duck{justify-self:start;background:color-mix(in srgb,var(--t3) 10%,var(--paper));border:2px solid color-mix(in srgb,var(--t3) 40%,var(--paper));border-bottom-left-radius:3px}
+  .msg.duck code{background:var(--paper)}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  .rule{margin-top:16px;font-size:15px;padding:10px 12px;border:2px dashed var(--c);border-radius:8px}
+  .rule b{font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c);display:block;margin-bottom:6px}
+  .ex{margin-top:12px;display:grid;gap:10px}
+  .ex div{padding:10px 12px;border-radius:8px;font-size:15px}
+  .ok{background:#e3efe7}.ok b{color:#2c6b4a}
+  .no{background:#f6e0dc}.no b{color:#9b2f22}
+
+  .laws{max-width:980px;margin:0 auto;padding:0 24px 72px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.laws{grid-template-columns:1fr}}
+  .law{border-top:2px solid var(--ink);padding-top:12px}
+  .law b{display:block;font-size:20px;margin-bottom:4px}
+  .laws .kicker{grid-column:1/-1}
+</style>
+</head>
+<body>
+<nav class="menu">
+  <a href="index.html">rabber-dacker · ai</a>
+  <div class="links"><a href="index.html">Home</a><a href="cage.html">The Cage</a><a href="pair-program.html" aria-current="page">Pair Program</a></div>
+</nav>
+<header>
+  <div class="kicker">rabber-dacker · pair programming</div>
+  <h1>You <em>navigate</em>.<br>The duck drives.</h1>
+  <p class="lede">A pretend session from start to finish. You want sales tax at checkout. Step through to watch the feature go from your first sentence to a merged PR, and back round the loop.</p>
+</header>
+
+<nav class="steps" id="steps" aria-label="session steps"></nav>
+
+<main>
+  <div>
+    <div class="graph">
+      <svg viewBox="0 0 440 190" role="img" aria-label="git branches for this session">
+        <!-- feature branch: always visible -->
+        <g class="g now" data-s="0">
+          <line x1="10" y1="40" x2="430" y2="40" stroke="var(--t4)" stroke-width="5" stroke-linecap="round"/>
+          <text x="10" y="22">feature/checkout-tax</text>
+        </g>
+        <g class="g" data-s="1">
+          <path d="M60 40 C60 90 90 130 110 130" fill="none" stroke="var(--t3)" stroke-width="5"/>
+          <circle cx="60" cy="40" r="7" fill="var(--paper)" stroke="var(--t4)" stroke-width="4"/>
+          <text x="96" y="165">duck/tax-rule</text>
+        </g>
+        <g class="g" data-s="2">
+          <line x1="110" y1="130" x2="150" y2="130" stroke="var(--t3)" stroke-width="5"/>
+          <text x="104" y="114">💬</text>
+        </g>
+        <g class="g" data-s="3">
+          <line x1="150" y1="130" x2="180" y2="130" stroke="var(--t3)" stroke-width="5"/>
+          <text x="148" y="114">🤝</text>
+        </g>
+        <g class="g" data-s="4">
+          <line x1="180" y1="130" x2="230" y2="130" stroke="var(--t3)" stroke-width="5"/>
+          <circle cx="210" cy="130" r="8" fill="var(--t3)"/>
+          <text x="196" y="114">build</text>
+        </g>
+        <g class="g" data-s="5">
+          <line x1="230" y1="130" x2="280" y2="130" stroke="var(--t3)" stroke-width="5"/>
+          <circle cx="260" cy="130" r="8" fill="var(--t3)"/>
+          <text x="248" y="114">talk</text>
+        </g>
+        <g class="g" data-s="6">
+          <path d="M280 130 C305 130 320 80 330 40" fill="none" stroke="var(--t3)" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <circle cx="330" cy="40" r="9" fill="var(--t4)"/>
+          <text x="300" y="70">PR</text>
+          <text x="312" y="22">merge</text>
+        </g>
+        <g class="g" data-s="7">
+          <path d="M340 40 C350 90 365 130 385 130" fill="none" stroke="var(--t3)" stroke-width="5"/>
+          <line x1="385" y1="130" x2="430" y2="130" stroke="var(--t3)" stroke-width="5" stroke-dasharray="8 6"/>
+          <text x="360" y="165">rebase ↻</text>
+        </g>
+      </svg>
+    </div>
+    <div class="seats">
+      <div class="seat you">you · navigator 🧭</div>
+      <div class="seat duck">🦆 duck · driver</div>
+    </div>
+    <div class="nav">
+      <button id="prev">← back</button>
+      <button id="next">next →</button>
+    </div>
+    <div class="hint">click a step, or use ← → keys</div>
+  </div>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<section class="laws">
+  <div class="kicker">verification &amp; proof rules</div>
+  <div class="law"><b>Independent proof.</b>Verify against a source outside your own work: official docs, the real service, or the author. When none exists, say "I cannot verify this", name the blocker, and hand the next step over.</div>
+  <div class="law"><b>Challenge broken assumptions.</b>Stop at the first contradiction in a requirement, edge case, or logic path, and name both sides.</div>
+  <div class="law"><b>Minimal tests only.</b>Write the fewest tests that prove the session's key facts, each against real behavior. Mock only what sits outside the codebase.</div>
+</section>
+
+<script>
+const S=[
+ {c:'var(--t4)',phase:'setup',name:'Branch off the feature',
+  chat:[['you','We\'re working on <code>feature/checkout-tax</code>. Branch off it.'],
+        ['duck','On <code>duck/tax-rule</code>, cut from <code>feature/checkout-tax</code>. My PRs go back into that branch.']],
+  rule:'You present a feature branch. The duck\'s branch is PR\'d against it.',
+  ok:'The duck branches off the feature branch and targets it with every PR.',
+  no:'The duck commits straight onto <code>feature/checkout-tax</code>.'},
+ {c:'var(--t1)',phase:'loop',name:'You lead',
+  chat:[['you','Some regions charge 10% sales tax at checkout. Kind of like how shipping zones work.'],
+        ['duck','Reading this as: <code>calcTotal()</code> adds 10% when the order ships to a taxable region, looked up the same way as shipping zones. Match?'],
+        ['you','Yes.']],
+  rule:'You lead the conversation. When you hedge ("kind of"), the duck reads your words back before it acts.',
+  ok:'The duck repeats the idea in its own words and waits for your yes.',
+  no:'The duck hears "tax" and starts building a VAT, GST and exemptions engine.'},
+ {c:'var(--t2)',phase:'loop',name:'Agree on the artifact',
+  chat:[['duck','What should come next: a PR with the rule and its tests, or a short writeup of where rates come from?'],
+        ['you','A PR. The rates live in <code>docs/tax.md</code>.']],
+  rule:'Agree on the next artifact together. In design that might be an interactive page, a prototype or a Penpot file. In code, a PR, a commit or a writeup.',
+  ok:'One artifact, picked by you.',
+  no:'The duck delivers a PR, a prototype and a refactor nobody asked for.'},
+ {c:'var(--t3)',phase:'loop',name:'Build it',
+  chat:[['duck','Added a <code>TaxRule</code> class beside <code>ShippingZone</code>, instead of an <code>if</code> inside <code>calcTotal()</code>. Bigger diff, simpler code.'],
+        ['duck','10% checked against <code>docs/tax.md</code>. Rate for NZ: I cannot verify this, because <code>docs/tax.md</code> has no NZ entry. Your call.'],
+        ['duck','2 tests: taxed item adds 10%, exempt item adds 0%. Both run the real <code>calcTax()</code>.']],
+  rule:'Choose the fix that leaves the simplest code behind. Verify against a source outside your own work. Write the fewest tests that prove the key facts.',
+  ok:'The rate is checked against your doc. The gap is named, not filled.',
+  no:'The duck mocks <code>calcTax()</code> so the test goes green, then adds 40 more tests to reach 100% coverage.'},
+ {c:'var(--t1)',phase:'loop',name:'Talk about it',
+  chat:[['duck','⚠ Edge case: refund lines have negative prices, so they would get negative tax. It\'s not handled in code. Handle it or park it?'],
+        ['duck','Improvement: <code>ShippingZone</code> and <code>TaxRule</code> both look up regions. They could share a <code>Region</code> later.'],
+        ['you','Park the refunds. NZ is exempt.'],
+        ['duck','<code>docs/tax.md</code> says every region has a rate. You say NZ is exempt. Which one holds?'],
+        ['you','Mine. I\'ll update the doc.']],
+  rule:'Flag edge cases rather than coding around them. Suggest one improvement. Stop at the first contradiction and name both sides.',
+  ok:'The duck names both sides and leaves the doc for you to change.',
+  no:'The duck quietly edits <code>docs/tax.md</code> so it matches your answer.'},
+ {c:'var(--t4)',phase:'loop',name:'Review & merge',
+  chat:[['duck','Opened PR #12: <code>duck/tax-rule</code> → <code>feature/checkout-tax</code>. Parked: tax on refund lines.'],
+        ['you','<i>reviews on GitHub, leaves a comment, merges when happy</i>']],
+  rule:'You review on GitHub (or similar) and merge whenever you\'re happy with where it stands.',
+  ok:'The PR lists what was parked, so the review starts from facts.',
+  no:'The duck merges its own PR so it can keep going.'},
+ {c:'var(--t3)',phase:'repeat',name:'Rebase, go again',
+  chat:[['duck','PR merged. Rebased <code>duck/tax-rule</code> onto the latest <code>feature/checkout-tax</code>. Ready when you are.'],
+        ['you','Next: show the tax line on the receipt.']],
+  rule:'Once the PR is merged, rebase onto the newest feature branch and carry on. You lead the next round.',
+  ok:'Back to step 2, with you leading.',
+  no:'The duck picks the next feature itself and starts building it.'}
+];
+const steps=document.getElementById('steps'),panel=document.getElementById('panel'),
+      G=[...document.querySelectorAll('.graph .g')],prev=document.getElementById('prev'),next=document.getElementById('next');
+steps.innerHTML=S.map((s,i)=>`<button class="step" style="--c:${s.c}" data-i="${i}">${s.phase}<b>${i+1}</b><span>${s.name}</span></button>`).join('');
+const chips=[...steps.children];
+let cur=0;
+function show(i){
+ cur=i;const s=S[i],n=i+1;
+ chips.forEach((b,j)=>{b.classList.toggle('done',j<i);j==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+ G.forEach(g=>{const k=+g.dataset.s;g.classList.toggle('now',k==n||k==0);g.classList.toggle('done',k>0&&k<n)});
+ panel.style.setProperty('--c',s.c);
+ panel.innerHTML=`<div class="who">step ${n} · ${s.phase}</div><h2>${s.name}</h2>
+ <div class="chat">${s.chat.map(([w,t],k)=>`<div class="msg ${w}" style="animation-delay:${k*.12}s"><small>${w=='you'?'you':'🦆 duck'}</small>${t}</div>`).join('')}</div>
+ <div class="rule"><b>rule in play</b>${s.rule}</div>
+ <div class="ex"><div class="ok"><b>✓ follows</b> · ${s.ok}</div><div class="no"><b>✗ violates</b> · ${s.no}</div></div>`;
+ prev.disabled=i==0;next.textContent=i==S.length-1?'↻ loop':'next →';
+}
+chips.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+prev.addEventListener('click',()=>cur>0&&show(cur-1));
+next.addEventListener('click',()=>show(cur==S.length-1?1:cur+1));
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')next.click();if(e.key=='ArrowLeft')prev.click()});
+show(0);
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-serif,Georgia,serif}
 .kicker{font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 
-/* site menu: same markup on index.html and cage.html */
+/* site menu: same markup on every page */
 .menu{max-width:980px;margin:0 auto;padding:4px 24px 0;display:flex;flex-wrap:wrap;gap:0 20px;justify-content:space-between;align-items:center;font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
 /* 16px padding + 12px text = 44px tap target */
 .menu a{color:var(--mute);text-decoration:none;padding:16px 0}
