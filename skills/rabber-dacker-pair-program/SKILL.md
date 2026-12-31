@@ -24,7 +24,7 @@ This pair-programming flow, the agent is the driver and the human is the navigat
 **workflow**
 - Author leads the conversation then agree on the next artifact
    - suggestions for agent (not exhaustive): 
-      - if in design: interactive html page, prototype, penpot design, etc
+      - if in design: interactive explainer page, mermaid diagram, prototype, penpot design, etc
       - if in coding: a pr, a commit, or a writeup
 - Build it, make it, talk about it
 
@@ -39,3 +39,4 @@ This pair-programming flow, the agent is the driver and the human is the navigat
 - **Independent proof:** Verify against a source outside your own work: official docs, the real service, or the author. When no such source exists, state "I cannot verify this", name the blocker, and hand the next step to the author.
 - **Challenge broken assumptions:** Stop at the first contradiction in a requirement, edge case, or logic path, and name both sides.
 - **Minimal tests only:** Write the fewest tests that prove the session's key facts, each against real behavior. Mock only what sits outside the codebase.
+
