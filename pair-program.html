@@ -30,6 +30,11 @@
   .pane-label{font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between}
 
   .chat{height:480px;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:0;border:2px solid #e3dccd;border-radius:14px;padding:12px;scroll-behavior:smooth}
+  .chatwrap{position:relative}
+  .mini{all:unset;cursor:pointer;position:absolute;right:12px;bottom:12px;font:600 11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 14px;box-shadow:0 4px 12px color-mix(in srgb,var(--ink) 25%,transparent);animation:fade .4s ease-out both}
+  .mini[hidden]{display:none}
+  .mini:hover{background:var(--t3)}
+  .mini:focus-visible{outline:3px solid var(--t1);outline-offset:3px}
   .listen{all:unset;cursor:pointer;margin:auto;font:600 13px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:14px 20px}
   .listen:hover{background:var(--ink);color:var(--paper)}
   .listen:focus-visible{outline:3px solid var(--t1);outline-offset:4px}
@@ -123,7 +128,7 @@
   <div class="panels">
     <div>
       <div class="pane-label"><span>chat · you &amp; 🦆</span></div>
-      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="chatwrap"><div class="chat" id="chat" aria-live="polite"></div><button class="mini" id="mini" hidden>▶ play next</button></div>
       <div class="typing" id="typing"></div>
     </div>
     <div>
@@ -225,7 +230,7 @@ function cmpInit(el){
   el.querySelector('.sb').textContent=`calcTotal: 1 line · ${n} rate row${n>1?'s':''}`};
  r.addEventListener('input',f);f();
 }
-const $=id=>document.getElementById(id),chat=$('chat'),art=$('art'),rule=$('rule'),typing=$('typing'),play=$('play'),lbl=$('playlbl'),track=$('track'),artfrom=$('artfrom');
+const $=id=>document.getElementById(id),chat=$('chat'),art=$('art'),rule=$('rule'),typing=$('typing'),play=$('play'),lbl=$('playlbl'),mini=$('mini'),track=$('track'),artfrom=$('artfrom');
 track.innerHTML=S.map((s,i)=>`<button class="seg" style="--c:${s.c}" data-i="${i}"><div class="bar"><i></i></div><span class="lbl"><b>${i+1}</b><span>${s.name}</span></span></button>`).join('');
 const segs=[...track.children];
 let cur=0,state='idle',tok=0,presented=-1; // state: idle | playing | paused | done
@@ -244,7 +249,8 @@ function showArt(i,fresh){
 function setProgress(i,f){segs.forEach((g,j)=>{g.querySelector('i').style.width=(j<i?100:j==i?f*100:0)+'%';j==i?g.setAttribute('aria-current','step'):g.removeAttribute('aria-current')})}
 function setBtn(){const last=cur==S.length-1;
  const m={idle:['▶','play'],playing:['⏸','pause'],paused:['▶','resume'],done:last?['↻','again']:['▶','next step']}[state];
- play.textContent=m[0];lbl.textContent=m[1];play.setAttribute('aria-label',m[1])}
+ play.textContent=m[0];lbl.textContent=m[1];play.setAttribute('aria-label',m[1]);
+ mini.hidden=state!='done';mini.textContent=last?'↻ again':'▶ play next'}
 function load(i){
  tok++;cur=i;state='idle';const s=S[i];
  rule.style.setProperty('--c',s.c);rule.className='rule';void rule.offsetWidth;rule.classList.add('enter');
@@ -282,6 +288,7 @@ function press(){
  else{load(cur==S.length-1?1:cur+1);state='playing';setBtn();run()}
 }
 play.addEventListener('click',press);
+mini.addEventListener('click',press);
 segs.forEach(g=>g.addEventListener('click',()=>load(+g.dataset.i)));
 addEventListener('keydown',e=>{
  if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();press()}
