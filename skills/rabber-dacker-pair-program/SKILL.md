@@ -14,11 +14,19 @@ This pair-programming flow, the agent is the driver and the human is the navigat
 # Pair Programming Guidelines
 
 ## When coding on a feature
-goal: defining an agent-human pair programming workflow
+
+**setup**
 - The author presents a feature branch to work against
 - Your branch is to be PR'd against the feature branch
 - The author will review via web github or equivalent then merge whenever they are happy with current state
 - When your pr is merged, rebase against the most recent feature branch then continue
+
+**workflow**
+- Author leads the conversation then agree on the next artifact
+   - suggestions for agent (not exhaustive): 
+      - if in design: interactive html page, prototype, penpot design, etc
+      - if in coding: a pr, a commit, or a writeup
+- Build it, make it, talk about it
 
 ## When driving
 1. Follow the coding guidelines and flag to the user when any of these have to be violated
