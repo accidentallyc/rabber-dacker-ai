@@ -34,6 +34,8 @@ It is a my biased philosophy implemeented in collection of skills, scripts and w
 | rabber-dacker-design | Designing but with a rubber duck |
 | rabber-dacker-pair-program | Slow pair-program where you navigate and the AI drives |
 | rabber-dacker-install | Installs a persona that fits your setup |
+| rabber-dacker-agent-implement | Autonomous work from a refined spec, stubbing anything that needs you. Runs only when asked by name |
+| rabber-dacker | Router that picks the right skill and holds the shared coding guidelines |
 
 
 ## Installation
