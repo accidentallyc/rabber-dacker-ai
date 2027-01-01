@@ -28,10 +28,10 @@
 
   /* two panels: chat left, artifact right */
   .panels{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;margin-top:20px}
-  @media(max-width:820px){.panels{grid-template-columns:1fr}}
+  @media(max-width:820px){.panels{grid-template-columns:minmax(0,1fr)}}
   .pane-label{font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between}
 
-  .chat{height:480px;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:0;border:2px solid #e3dccd;border-radius:14px;padding:12px;scroll-behavior:smooth}
+  .chat{height:480px;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:0;border:2px solid #e3dccd;border-radius:14px;padding:12px 12px 56px;scroll-behavior:smooth} /* 56px keeps the play-next button off the last message */
   .chatwrap{position:relative}
   .mini{all:unset;cursor:pointer;position:absolute;right:12px;bottom:12px;font:600 11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 14px;box-shadow:0 4px 12px color-mix(in srgb,var(--ink) 25%,transparent);animation:fade .4s ease-out both}
   .mini[hidden]{display:none}
@@ -67,6 +67,7 @@
   .art li{margin:4px 0}
   .tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:6px;border:2px solid currentColor;margin:2px 4px 2px 0}
   .add{color:#2c6b4a}.del{color:#9b2f22}
+  .code{white-space:pre} /* code scrolls sideways, because a wrapped diff is hard to read */
   /* scope table and pull request artifacts */
   .art table{border-collapse:collapse;width:100%;font-size:15px}
   .art th{font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--mute)}
@@ -74,9 +75,8 @@
   .pr{border:2px solid #e3dccd;border-radius:10px;background:var(--paper);overflow:hidden}
   .pr>*{padding:12px 14px;margin:0}
   .pr header{max-width:none;border-bottom:2px solid #e3dccd}
-  .pr h4{margin:0 0 8px;font-size:19px;line-height:1.25}
-  .pr h4 span{color:var(--mute);font-weight:400}
-  .pr h5{margin:12px 0 4px;font-size:15px}
+  .pr li{margin:2px 0}
+  .pr h5{margin:8px 0 2px;font-size:15px}
   .pr p{margin:.4em 0}
   .empty{display:grid;place-items:center;text-align:center;color:var(--mute);height:100%}
   .empty b{font:600 13px ui-monospace,monospace;color:var(--t4)}
@@ -169,7 +169,7 @@ const S=[
   chat:[['duck',`<i>works on <code>duck/profile-page</code></i>`]],
   art:{title:`Three commits`,body:`<pre>a1f3c02  Structure: ProfilePage, route, empty sections
 7be94d1  Wiring: page reads getProfileStub(), menu links to /profile
-c20d8e5  Stub: changePhotoStub() button, does nothing</pre><pre><span style="color:var(--mute)">/** STUB: the profile API doesn't exist yet.
+c20d8e5  Stub: changePhotoStub() button, does nothing</pre><pre class="code"><span style="color:var(--mute)">/** STUB: the profile API doesn't exist yet.
     Always returns the same user. */</span>
 function getProfileStub(): Profile {
   return {
@@ -181,7 +181,7 @@ function getProfileStub(): Profile {
  {c:'var(--t1)',phase:'deliver',name:'Deliver',
   rule:'Flag the stubs. List the decisions.',
   chat:[['duck',`PR #22 is up. The page works end to end on stub data.`]],
-  art:{title:`Pull request`,body:`<div class="pr"><header><h4>Add profile page <span>#22</span></h4><span class="tag add">open</span> <code>duck/profile-page</code> → <code>main</code><p>3 commits · closes #21</p></header>
+  art:{title:`Add profile page #22`,body:`<div class="pr"><header><span class="tag add">open</span> <code>duck/profile-page</code> → <code>main</code> · 3 commits · closes #21</header>
 <div><p>Profile page with name, email and join date, linked from the header menu. Runs on stub data.</p>
 <h5>Stubs, for you to decide</h5><ul><li><b>P1</b> · <code>getProfileStub()</code>: what the profile API returns, and who builds it</li><li><b>P2</b> · <code>changePhotoStub()</code>: upload, or pick from a set</li><li><b>P3</b> · Menu position: last for now</li></ul>
 <h5>Flagged</h5><ul><li><code>HeaderMenu</code> both fetches and renders (single responsibility). Not changed.</li></ul></div></div>`}},
@@ -192,7 +192,7 @@ function getProfileStub(): Profile {
         ['duck',`The menu looks and behaves the same. The PR now has 5 commits, and the <code>HeaderMenu</code> flag is marked resolved. P1, P2 and P3 are still yours.`]],
   art:{title:`HeaderMenu, split`,body:`<pre>e94b7a0  Structure: add useMenuItems(), empty
 52fd1c6  Wiring: HeaderMenu renders what useMenuItems() returns</pre>
-<pre><span class="add">+ function useMenuItems() {
+<pre class="code"><span class="add">+ function useMenuItems() {
 +   const [items, setItems] = useState([])
 +   useEffect(() => { api.menu().then(setItems) }, [])
 +   return items
