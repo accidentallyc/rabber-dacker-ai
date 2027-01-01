@@ -33,6 +33,13 @@
   .show{margin:0}
   .show svg{display:block;width:100%;max-width:380px;margin:0 auto;overflow:visible}
 
+  /* scroll reveal. Hiding needs html.animate, so without JS or with reduced motion everything just shows */
+  .animate .say,.animate .show{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
+  .animate .stop::before{transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.6,1)}
+  .animate .stop::after{transform:scaleY(0);transition:transform 1.4s .3s ease-out}
+  .animate .say.in,.animate .show.in{opacity:1;transform:none}
+  .animate .stop.in::before,.animate .stop.in::after{transform:none}
+
   /* who leads */
   .seats{display:grid;grid-template-columns:1fr 1fr;gap:24px}
   .seat{border-left:4px solid var(--c);padding:4px 0 4px 20px}
@@ -68,6 +75,11 @@
     .status{position:static;display:inline-block;margin-bottom:12px}
   }
 </style>
+<script>
+  // runs before first paint so the timeline does not flash before it hides
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches)
+    document.documentElement.classList.add('animate');
+</script>
 </head>
 <body>
 <nav class="menu">
@@ -194,5 +206,16 @@
 </footer>
 
 </div>
+<script>
+  // text and picture are watched apart: on phones they stack, and the picture must not play before it is on screen
+  if(document.documentElement.classList.contains('animate')){
+    const seen=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      seen.unobserve(e.target); // each stop plays in once
+    }),{rootMargin:'0px 0px -25% 0px'});
+    document.querySelectorAll('.stop,.say,.show').forEach(el=>seen.observe(el));
+  }
+</script>
 </body>
 </html>
