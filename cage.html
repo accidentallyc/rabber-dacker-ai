@@ -49,8 +49,22 @@
 </head>
 <body>
 <nav class="menu">
-  <a href="index.html">rabber-dacker · ai</a>
-  <div class="links"><a href="index.html">Home</a><a href="cage.html" aria-current="page">The Cage</a><a href="pair-program.html">Pair Program</a></div>
+  <a class="brand" href="index.html">rabber-dacker · ai</a>
+  <button class="burger" popovertarget="menu-links" aria-label="Open menu">☰</button>
+  <div class="links" id="menu-links" popover>
+    <a href="index.html">Home</a>
+    <a href="index.html#installation">Quick Start</a>
+    <a href="philosophy.html">Philosophy</a>
+    <a class="sub" href="cage.html" aria-current="page">The Cage</a>
+    <details>
+      <summary>Skills</summary>
+      <a href="skill-design.html">design</a>
+      <a href="pair-program.html">pair-program</a>
+      <a href="skill-install.html">install</a>
+      <a href="skill-agent-implement.html">agent-implement</a>
+      <a href="skill-rabber-dacker.html">rabber-dacker</a>
+    </details>
+  </div>
 </nav>
 <header>
   <div class="kicker">rabber-dacker · source of truth</div>
