@@ -27,6 +27,7 @@
   /* spiel: a vertical timeline. Each stop draws its own dot and its own stretch of line.
      --rail is the line's x, --dot the dot's y. Phones have no room for two sides, so the line stays on the left there */
   .timeline{--rail:22px;--dot:42px;position:relative;list-style:none;margin:28px 0 0;padding:0}
+  .timeline::before,.stop::before{box-sizing:border-box} /* the site's * rule skips pseudo-elements, and the offsets below count the border */
   .timeline::before{content:"";display:block;width:16px;height:16px;margin-left:calc(var(--rail) - 8px);border:3px solid var(--ink);border-radius:50%}
   .stop{position:relative;padding:24px 0 24px 56px;display:grid;gap:24px 96px;align-items:center}
   .stop::before{content:"";position:absolute;left:calc(var(--rail) - 14px);top:calc(var(--dot) - 14px);width:28px;height:28px;border-radius:50%;background:var(--c);border:4px solid var(--paper);box-shadow:0 0 0 3px var(--c);z-index:1}
