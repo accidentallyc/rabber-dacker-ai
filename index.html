@@ -12,6 +12,8 @@
   code{padding:2px 6px}
   pre{padding:14px 16px;overflow-x:auto;margin:10px 0}
   section{padding:40px 0}
+  #installation{scroll-margin-top:24px} /* clears the sticky top bar on phones */
+  @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
   h2{font-size:30px;margin:.2em 0 .4em}
 
   /* hero */
@@ -126,7 +128,7 @@
   <button class="burger" popovertarget="menu-links" aria-label="Open menu">☰</button>
   <div class="links" id="menu-links" popover>
     <a href="index.html" aria-current="page">Home</a>
-    <a href="quick-start.html">Quick Start</a>
+    <a href="index.html#installation">Quick Start</a>
     <a href="philosophy.html">Philosophy</a>
     <a class="sub" href="cage.html">The Cage</a>
     <details>
@@ -257,7 +259,7 @@
   </div>
 </section>
 
-<section>
+<section id="installation">
   <div class="kicker">installation</div>
   <h2>Get the duck.</h2>
   <pre>npx skills add accidentallyc/rabber-dacker-ai</pre>
@@ -271,6 +273,10 @@
 
 </div>
 <script>
+  // Quick Start links within this page, so no page load closes the phone menu drawer
+  const drawer=document.getElementById('menu-links');
+  drawer.addEventListener('click',e=>{ if(e.target.closest('a') && drawer.matches(':popover-open')) drawer.hidePopover(); });
+
   // text and picture are watched apart: on phones they stack, and the picture must not play before it is on screen
   if(document.documentElement.classList.contains('animate')){
     const seen=new IntersectionObserver(entries=>entries.forEach(e=>{
