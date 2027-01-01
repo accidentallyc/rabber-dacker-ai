@@ -54,4 +54,4 @@ There is no build step and no Jekyll theme. Every page is plain HTML. The site i
 - Put a rule in `site.css` only if every page uses it. Page-only rules stay in that page's `<style>`.
 - Every page has the same `<nav class="menu">` markup. Mark the current page with `aria-current="page"`. When you add a page, add its link to the menu on every page.
 - Link to pages by file name (`index.html`, `cage.html`, `pair-program.html`), not `./`, so the pages also work when opened straight from disk.
-- Keep each page self-contained apart from `site.css`: no external scripts, fonts or frameworks.
+- Every page is its own HTML file with its own content, and links load a new page. Do not turn the site into a single-page app. Pages may share `site.css` and `lib.js`. Do not load scripts, fonts or frameworks from other sites.
