@@ -157,28 +157,58 @@
 const S=[
  {c:'var(--t4)',phase:'hand over',name:'Hand over',
   rule:'Call it by name. Hand it an issue.',
-  chat:[],
-  art:{title:``,body:``}},
+  chat:[['you',`/rabber-dacker-agent-implement https://github.com/accidentallyc/some-repository/issues/21.`]],
+  art:{title:`Profile page`,body:`<p><span class="tag">issue #21</span></p><ul><li>Show the user's name, email and join date at <code>/profile</code>.</li><li>Link to it from the header menu.</li><li>Let users change their photo. Details TBD.</li><li>Data comes from the profile API. Not built yet.</li></ul>`}},
  {c:'var(--t2)',phase:'on its own',name:'Scope it',
   rule:'Not refined? Stub it.',
-  chat:[],
-  art:{title:``,body:``}},
+  chat:[['duck',`Read #21, Profile page. Here is the scope →`],
+        ['duck',`Nothing here needs to wait for you. Going.`]],
+  art:{title:`Scope of #21`,body:`<table><tr><th>in the issue</th><th>what I do</th></tr><tr><td>Name, email, join date at <code>/profile</code></td><td><span class="tag add">build</span></td></tr><tr><td>Link in the header menu</td><td><span class="tag add">build</span></td></tr><tr><td>Profile API, "not built yet"</td><td><span class="tag" style="color:var(--t1)">stub</span></td></tr><tr><td>Change photo, "details TBD"</td><td><span class="tag" style="color:var(--t1)">stub</span><br>because it isn't refined</td></tr></table>`}},
  {c:'var(--t3)',phase:'on its own',name:'Build it',
   rule:'Never wait. Stub it, and name it a stub.',
-  chat:[],
-  art:{title:``,body:``}},
+  chat:[['duck',`<i>works on <code>duck/profile-page</code></i>`]],
+  art:{title:`Three commits`,body:`<pre>a1f3c02  Structure: ProfilePage, route, empty sections
+7be94d1  Wiring: page reads getProfileStub(), menu links to /profile
+c20d8e5  Stub: changePhotoStub() button, does nothing</pre><pre><span style="color:var(--mute)">/** STUB: the profile API doesn't exist yet.
+    Always returns the same user. */</span>
+function getProfileStub(): Profile {
+  return {
+    name: 'Stub User',
+    email: 'stub@example.com',
+    joined: '2020-01-01'
+  }
+}</pre>`}},
  {c:'var(--t1)',phase:'deliver',name:'Deliver',
   rule:'Flag the stubs. List the decisions.',
-  chat:[],
-  art:{title:``,body:``}},
+  chat:[['duck',`PR #22 is up. The page works end to end on stub data.`]],
+  art:{title:`Pull request`,body:`<div class="pr"><header><h4>Add profile page <span>#22</span></h4><span class="tag add">open</span> <code>duck/profile-page</code> → <code>main</code><p>3 commits · closes #21</p></header>
+<div><p>Profile page with name, email and join date, linked from the header menu. Runs on stub data.</p>
+<h5>Stubs, for you to decide</h5><ul><li><b>P1</b> · <code>getProfileStub()</code>: what the profile API returns, and who builds it</li><li><b>P2</b> · <code>changePhotoStub()</code>: upload, or pick from a set</li><li><b>P3</b> · Menu position: last for now</li></ul>
+<h5>Flagged</h5><ul><li><code>HeaderMenu</code> both fetches and renders (single responsibility). Not changed.</li></ul></div></div>`}},
  {c:'var(--t2)',phase:'review',name:'Follow up',
   rule:'One concept per commit. Structure first.',
-  chat:[],
-  art:{title:``,body:``}},
+  chat:[['you',`<code>HeaderMenu</code> good point. Can we split this in the pr please?`],
+        ['duck',`Reading that as: split <code>HeaderMenu</code> into a part that fetches and a part that renders, inside PR #22. Done, in two commits.`],
+        ['duck',`The menu looks and behaves the same. The PR now has 5 commits, and the <code>HeaderMenu</code> flag is marked resolved. P1, P2 and P3 are still yours.`]],
+  art:{title:`HeaderMenu, split`,body:`<pre>e94b7a0  Structure: add useMenuItems(), empty
+52fd1c6  Wiring: HeaderMenu renders what useMenuItems() returns</pre>
+<pre><span class="add">+ function useMenuItems() {
++   const [items, setItems] = useState([])
++   useEffect(() => { api.menu().then(setItems) }, [])
++   return items
++ }</span>
+
+  function HeaderMenu() {
+<span class="del">-   const [items, setItems] = useState([])
+-   useEffect(() => { api.menu().then(setItems) }, [])</span>
+<span class="add">+   const items = useMenuItems()</span>
+    return &lt;nav>{items.map(toLink)}&lt;/nav>
+  }</pre>`}},
  {c:'var(--t4)',phase:'merge',name:'Merge',
   rule:'Stubs stay visible as stubs.',
-  chat:[],
-  art:{title:``,body:``}}
+  chat:[['you',`I'll keep the stubs for now - lgtm; <i>merges</i>`],
+        ['duck',`Merged, and #21 is closed. The stubs stay in <code>main</code> under their stub names. P1, P2 and P3 stay listed in PR #22 for when you want them.`]],
+  art:{title:`PR #22 · Add profile page`,body:`<p><span class="tag add">merged by you</span><span class="tag">5 commits</span></p><p><b>still stubbed</b></p><ul><li><b>P1</b> · profile API</li><li><b>P2</b> · change photo</li><li><b>P3</b> · menu position</li></ul>`}}
 ];
 const $=id=>document.getElementById(id),chat=$('chat'),art=$('art'),rule=$('rule'),typing=$('typing'),play=$('play'),lbl=$('playlbl'),mini=$('mini'),track=$('track'),artfrom=$('artfrom');
 track.innerHTML=S.map((s,i)=>`<button class="seg" style="--c:${s.c}" data-i="${i}"><div class="bar"><i></i></div><span class="lbl"><b>${i+1}</b><span>${s.name}</span></span></button>`).join('');
