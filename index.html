@@ -22,21 +22,32 @@
   .lede ins{text-decoration-color:var(--t1);text-decoration-thickness:2px}
   .status{position:absolute;right:0;top:40px;font:600 13px/1.2 ui-monospace,monospace;background:var(--ink);color:var(--paper);padding:8px 10px;border-radius:8px;transform:rotate(3deg)}
 
-  /* spiel: a vertical timeline. Each stop draws its own dot and the line down to the next stop */
-  .timeline{list-style:none;margin:28px 0 0;padding:0}
-  .stop{position:relative;padding:0 0 22vh 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 32px;align-items:start}
-  .stop::before{content:"";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:var(--c);border:4px solid var(--paper);box-shadow:0 0 0 3px var(--c);z-index:1}
-  .stop::after{content:"";position:absolute;left:8px;top:18px;bottom:-18px;width:4px;background:var(--c);transform-origin:top}
-  .stop.last{display:block;padding-bottom:0}
+  /* spiel: a vertical timeline. Each stop draws its own dot and its own stretch of line.
+     --rail is the line's x, --dot the dot's y. Phones have no room for two sides, so the line stays on the left there */
+  .timeline{--rail:22px;--dot:42px;position:relative;list-style:none;margin:28px 0 0;padding:0}
+  .timeline::before{content:"";display:block;width:16px;height:16px;margin-left:calc(var(--rail) - 8px);border:3px solid var(--ink);border-radius:50%}
+  .stop{position:relative;padding:24px 0 24px 56px;display:grid;gap:24px 96px;align-items:center}
+  .stop::before{content:"";position:absolute;left:calc(var(--rail) - 14px);top:calc(var(--dot) - 14px);width:28px;height:28px;border-radius:50%;background:var(--c);border:4px solid var(--paper);box-shadow:0 0 0 3px var(--c);z-index:1}
+  /* the line changes colour at the dot, from the previous stop's (--from) to this one's */
+  .stop::after{content:"";position:absolute;left:calc(var(--rail) - 2px);top:0;bottom:0;width:4px;background:linear-gradient(var(--from) var(--dot),var(--c) var(--dot));transform-origin:top}
+  /* the last dot sits on the edge of a full-width box */
+  .stop.last{--dot:0px;display:block;padding:0}
   .stop.last::after{display:none}
+  .stop.last .say{border:3px solid var(--c);border-radius:18px;background:color-mix(in srgb,var(--c) 8%,var(--paper));padding:40px 24px 24px}
+  .stop.last .say>:not(.seats){text-align:center}
+  @media(min-width:700px){
+    .timeline{--rail:50%;--dot:50%}
+    .stop{grid-template-columns:1fr 1fr;padding-left:0}
+    .stop:nth-child(odd):not(.last) .say{order:1} /* message right, drawing left, then alternate */
+  }
   .stop h2{margin-top:0}
   .show{margin:0}
   .show svg{display:block;width:100%;max-width:380px;margin:0 auto;overflow:visible}
 
   /* scroll reveal. Hiding needs html.animate, so without JS or with reduced motion everything just shows */
   .animate .say,.animate .show{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
-  .animate .stop::before{transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.6,1)}
-  .animate .stop::after{transform:scaleY(0);transition:transform 1.4s .3s ease-out}
+  .animate .stop::before{transform:scale(0);transition:transform .4s .4s cubic-bezier(.3,1.6,.6,1)}
+  .animate .stop::after{transform:scaleY(0);transition:transform 1s ease-out}
   .animate .say.in,.animate .show.in{opacity:1;transform:none}
   .animate .stop.in::before,.animate .stop.in::after{transform:none}
 
@@ -149,7 +160,7 @@
 <section>
   <div class="kicker">the spiel</div>
   <ol class="timeline">
-    <li class="stop" style="--c:var(--t1)">
+    <li class="stop" style="--from:var(--ink);--c:var(--t1)">
       <div class="say">
         <h2>AI coding is doom scrolling.</h2>
         <p>Coding with AI is very similar to doom scrolling.</p>
@@ -169,7 +180,7 @@
         </svg>
       </figure>
     </li>
-    <li class="stop" style="--c:var(--wrinkle)">
+    <li class="stop" style="--from:var(--t1);--c:var(--wrinkle)">
       <div class="say">
         <h2>Your brain smoothens.</h2>
         <p>Coding with AI can atrophy your skills and smoothen your brain.</p>
@@ -183,7 +194,7 @@
         </svg>
       </figure>
     </li>
-    <li class="stop" style="--c:var(--t3)">
+    <li class="stop" style="--from:var(--wrinkle);--c:var(--t3)">
       <div class="say">
         <h2>Friction teaches.</h2>
         <p>You need <a href="https://www.youtube.com/watch?v=nIABz0Z4IRA">the friction to really learn</a> and understand the work.</p>
@@ -199,7 +210,7 @@
         </svg>
       </figure>
     </li>
-    <li class="stop" style="--c:var(--t2)">
+    <li class="stop" style="--from:var(--t3);--c:var(--t2)">
       <div class="say">
         <div class="kicker">design philosophy</div>
         <h2>Friction where it matters most.</h2>
@@ -219,7 +230,7 @@
         </div>
       </figure>
     </li>
-    <li class="stop last" style="--c:var(--t4)">
+    <li class="stop last" style="--from:var(--t2);--c:var(--t4)">
       <div class="say">
         <div class="kicker">use this when</div>
         <h2>You want to continue to work with AI but you lead.</h2>
