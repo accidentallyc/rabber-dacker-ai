@@ -50,7 +50,7 @@ The skills and the rules inside them (subpersonas) are the same in every setup. 
 Installs the cage: a repository shape the agent must adhere to and the human controls. Template: `./docs/templates/cage.md`.
 
 1. **Look for an existing cage.** Check whether the repo's `AGENTS.md` (or `CLAUDE.md`) has a reference to how to run the cage, and report what you found.
-   1. **If it is an existing repository, find parallels.** Check the project's layout for files that already play the role of a cage default. Example: the cage uses Gherkin (`*.feature`) for behavior, the repo uses Lean.
+   1. **If it is an existing repository, find parallels.** Check the project's layout for files that already play the role of a cage default. Example: the cage uses Gherkin (`*.feature`) for behavior, the repo uses [Rattle](https://github.com/anthropics/rattle) or Lean.
       - Parallels found → the infographic presents both:
         1. the current repo with none of the cage defaults, its own files filling the tiers
         2. the current repo with the cage defaults installed
