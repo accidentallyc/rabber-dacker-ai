@@ -8,6 +8,9 @@ Agent exepectation is to use the more authoritative sources of truth in the laye
 
 **legend**
 *NO AGENT WRITE*
+
+> This layer is all about the important behaviour, product decisions, and anything that the team wants a tight control over.
+
 Agents are not allowed to write back into this area unless user specifically requests it.
 A request is official if the user request string contains "confirm" or "request", and "update source of truth doc".
 If any docs or features are no longer true or conflicting, flag to the user instead.
@@ -19,6 +22,9 @@ If any docs or features are no longer true or conflicting, flag to the user inst
 | `**/models/**` | human curated models for agents to use in their texts |
 
 *REQUIRE APPROVAL*
+
+> This layer is all about ensuring the layer above works the way it is supposed to. They help add structure to the cage.
+
 Agents can write into this area but only after seeking approval. These should always be co-authored with a human.
 Co-authoring means one of the following:
 - Human has given a design on how things should work or be wired
@@ -31,6 +37,8 @@ Co-authoring means one of the following:
 | `*.steps.feature.*` | the steps generated from feature |
 
 *WRITE THEN INFORM*
+
+> These are relative to what the team cares about, but generally these are things the team might wanna stay informed on but not necessarily need control over.
 
 | concept | what |
 | --- | --- |
