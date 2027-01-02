@@ -46,7 +46,7 @@ The skills and the rules inside them (subpersonas) are the same in every setup. 
 
 ## Cage Framework
 
-Installs the cage: a repository shape the agent must adhere to and the human controls. Template: the "Source of Truth order" section of `./docs/templates/persona.md`.
+Installs the cage: a repository shape the agent must adhere to and the human controls. Template: `./docs/templates/cage.md`.
 
 1. **Look for an existing cage.** Check whether the repo's `AGENTS.md` (or `CLAUDE.md`) has a reference to how to run the cage, and report what you found.
 2. **Offer to change the template.** Keeping it as is is preferred; this is only an option.
