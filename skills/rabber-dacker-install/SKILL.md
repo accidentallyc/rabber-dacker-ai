@@ -50,6 +50,11 @@ The skills and the rules inside them (subpersonas) are the same in every setup. 
 Installs the cage: a repository shape the agent must adhere to and the human controls. Template: `./docs/templates/cage.md`.
 
 1. **Look for an existing cage.** Check whether the repo's `AGENTS.md` (or `CLAUDE.md`) has a reference to how to run the cage, and report what you found.
+   1. **If it is an existing repository, find parallels.** Check the project's layout for files that already play the role of a cage default. Example: the cage uses Gherkin (`*.feature`) for behavior, the repo uses Lean.
+      - Parallels found → the infographic presents both:
+        1. the current repo with none of the cage defaults, its own files filling the tiers
+        2. the current repo with the cage defaults installed
+      - None found → ask the author explicitly.
 2. **Offer to change the template.** Keeping it as is is preferred; this is only an option.
    If the author wants changes, ask about each tier:
    - *NO AGENT WRITE*: which files are your highest-level source docs, the ones you must _always_ review? Prefer business-oriented or high-level docs, leaving implementation to agents. If the answer departs from this, warn that it departs from the repository philosophy: https://github.com/accidentallyc/rabber-dacker-ai#readme

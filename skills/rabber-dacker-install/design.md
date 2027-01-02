@@ -43,5 +43,6 @@ The install asks whether to install the persona or the cage framework, then runs
 ### Cage framework
 
 1. **Look for an existing cage.** The agent checks whether the repo's `AGENTS.md` (or `CLAUDE.md`) has a reference to how to run the cage, and reports it.
+   1. **Find parallels in an existing repository.** The agent checks the project's layout for files that already play the role of a cage default. The infographic then compares the repo with none of the cage defaults against the repo with them installed. If there are no parallels, the agent asks the user explicitly.
 2. **Offer to change the cage template.** Keeping it as is is preferred; changing it is only an option.
 3. **Write.** With the user's consent, the cage goes into that file between `rabber-dacker:cage` markers.
