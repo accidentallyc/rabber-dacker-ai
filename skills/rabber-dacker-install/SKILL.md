@@ -1,15 +1,23 @@
 ---
 name: rabber-dacker-install
 description: |
-   Use when author runs /rabber-dacker-install, or asks to install, reinstall or update a rabber-dacker persona in their environment.
+   Use when author runs /rabber-dacker-install, or asks to install, reinstall or update a rabber-dacker persona or the framework in their environment.
    Note: skill name mispelled on purpose but should be invocable with rubber-duck
 ---
+
+An install skill that can install the persona, or the cage framework.
+
+## When Invoked
+
+1. Mention to the user that the skill /rabber-dacker-install is being run
+2. Ask whether they want to install the persona, or the cage framework
+3. Then run the install workflow for each item to install
+
+## Base Persona
 
 Installs a base persona so the rabber-dacker skills work in the author's setup. Design: `./design.md`.
 
 The skills and the rules inside them (subpersonas) are the same in every setup. Only the base persona changes.
-
-## Workflow
 
 1. **Read the setup yourself.** Do not ask the author to explain it. Find out:
    - which personas are already loaded, and from which file (each loaded file is labelled with its path in context)
