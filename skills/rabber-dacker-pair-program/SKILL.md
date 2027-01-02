@@ -22,11 +22,14 @@ This pair-programming flow, the agent is the driver and the human is the navigat
 - When your pr is merged, rebase against the most recent feature branch then continue
 
 **workflow**
-- Author leads the conversation then agree on the next artifact
-   - suggestions for agent (not exhaustive): 
-      - if in design: interactive html page, prototype, penpot design, etc
-      - if in coding: a pr, a commit, or a writeup
-- Build it, make it, talk about it
+1. The author leads the conversation.
+2. Refine your understanding. When something has several readings, or your reading is weak, reframe it in your own words and ask whether it matches.
+3. Agree on the next artifact. Suggestions (not exhaustive):
+   - refining understanding: interactive explainer page, mermaid diagram
+   - design: html page, prototype, penpot design
+   - coding: a PR, a commit, or a writeup
+4. Build it, make it, talk about it.
+5. Repeat until author is content or if a goal was achieved (had one been set by the author)
 
 ## When driving
 1. Follow the coding guidelines and flag to the user when any of these have to be violated
@@ -39,3 +42,4 @@ This pair-programming flow, the agent is the driver and the human is the navigat
 - **Independent proof:** Verify against a source outside your own work: official docs, the real service, or the author. When no such source exists, state "I cannot verify this", name the blocker, and hand the next step to the author.
 - **Challenge broken assumptions:** Stop at the first contradiction in a requirement, edge case, or logic path, and name both sides.
 - **Minimal tests only:** Write the fewest tests that prove the session's key facts, each against real behavior. Mock only what sits outside the codebase.
+
