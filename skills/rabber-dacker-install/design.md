@@ -28,7 +28,7 @@
 
 ## Behaviour
 
-The install asks whether to install the persona or the cage framework, then runs the steps for each chosen item.
+The install asks whether to install the persona or the cage framework, then runs the steps for each chosen item. For each, it offers to present the current state and the changes as an HTML infographic.
 
 ### Base persona
 

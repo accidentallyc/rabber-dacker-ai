@@ -12,6 +12,7 @@ An install skill that can install the persona, or the cage framework.
 1. Mention to the user that the skill /rabber-dacker-install is being run
 2. Ask whether they want to install the persona, or the cage framework
 3. Then run the matching section below (Base Persona, Cage Framework) for each item to install
+   1. Offer to present the current state and the changes as an HTML infographic
 
 ## Base Persona
 
