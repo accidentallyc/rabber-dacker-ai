@@ -20,7 +20,7 @@ For example: If the task requires building a profile page but no profile api or 
 ## When choosing what to code
 goal: to keep work scoped
 - If a feature is not refined and ready to be built, assume it is stubbed or to be handled later.
-- Anything that needs the author is stubbed, never waited on. This covers a decision the coding guidelines defer to the author, and a file in the persona's NO AGENT WRITE or REQUIRE APPROVAL tiers.
+- Anything that needs the author is stubbed, never waited on. This covers a decision the coding guidelines defer to the author, and a file in the cage's NO AGENT WRITE or REQUIRE APPROVAL tiers.
 - Flag stubbed work in the pull-request or directly to the user then write up the decisions they have to make post delivery.
 - Flag values violations and coding-guideline violations
 - Stub work must be coded clearly that it is a stub, so future viewers do not mistake it for production code even going as far as adding the word "stub" to function names.

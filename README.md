@@ -33,7 +33,7 @@ It is a my biased philosophy implemeented in collection of skills, scripts and w
 | --- | --- |
 | rabber-dacker-design | Designing but with a rubber duck |
 | rabber-dacker-pair-program | Slow pair-program where you navigate and the AI drives |
-| rabber-dacker-install | Installs a persona that fits your setup |
+| rabber-dacker-install | Installs a persona that fits your setup, or the cage framework |
 | rabber-dacker-agent-implement | Autonomous work from a refined spec, stubbing anything that needs you. Runs only when asked by name |
 | rabber-dacker | Router that picks the right skill and holds the shared coding guidelines |
 
@@ -45,7 +45,10 @@ From shell
 npx skills add accidentallyc/rabber-dacker-ai
 ```
 
-Then run `/rabber-dacker-install` in your agent. It reads your setup and suggests where to install the persona.
+Then run `/rabber-dacker-install` in your agent. It asks whether you want the persona or the cage framework.
+
+- **Persona:** it reads your setup and suggests where to install it
+- **Cage framework:** it goes in your repo's `AGENTS.md` or `CLAUDE.md`
 
 ### Installing the persona in a cloud agent
 
@@ -71,6 +74,9 @@ curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs
 >> ~/.copilot/copilot-instructions.md || true
 ```
 
+### Installing the cage in a cloud agent
+
+The steps above only bring in the persona. Install the cage with `/rabber-dacker-install` and commit it, so it comes with the repo.
 
 ## Design Philosophy
 

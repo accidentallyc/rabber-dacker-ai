@@ -11,7 +11,7 @@ An install skill that can install the persona, or the cage framework.
 
 1. Mention to the user that the skill /rabber-dacker-install is being run
 2. Ask whether they want to install the persona, or the cage framework
-3. Then run the install workflow for each item to install
+3. Then run the matching section below (Base Persona, Cage Framework) for each item to install
 
 ## Base Persona
 
@@ -32,7 +32,7 @@ The skills and the rules inside them (subpersonas) are the same in every setup. 
       - customization file exists → install into it
       - none exists → ask to generate one
    2. Committed: bake the persona into the repo.
-4. **Cloud env:** the personal dotenv can never be reached. Tell the author this limitation and what they have to do instead (environment setup script or the agent's instruction box, see README.MD).
+4. **Cloud env:** the personal dotenv can never be reached. Tell the author this limitation and what they have to do instead (environment setup script or the agent's instruction box, see README.md).
 5. If prior personalisation exists (from rabber-dacker or not)
    - backup the previous instructions then present the diff to the user before committing.
    - scan their current setup and check if there are conflicting wordings between the persona to be installed and the repository instructions and CLAUDE.MD
