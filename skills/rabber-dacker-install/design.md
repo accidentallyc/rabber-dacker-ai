@@ -1,6 +1,6 @@
 # rabber-dacker install: specification
 
-`/rabber-dacker-install` installs a base persona so rabber-dacker overlays on any workflow without forcing a repo or a person into one way of working.
+`/rabber-dacker-install` installs a base persona, or the cage framework, so rabber-dacker overlays on any workflow without forcing a repo or a person into one way of working.
 
 ## Terms
 
@@ -9,6 +9,8 @@
 - **Non-committed:** stored in the user's personal files. Teammates are not given it.
 - **Committed:** baked into the repository. Everyone using the repo gets it.
 - **Persona template:** `docs/templates/persona.md`, rabber-dacker's base persona. It is complete and works as is, without running the install.
+- **Cage:** a repository shape the agent must adhere to and the human controls.
+- **Cage template:** `docs/templates/cage.md`, the Source of Truth order.
 
 ## Invariants
 
@@ -26,11 +28,20 @@
 
 ## Behaviour
 
+The install asks whether to install the persona or the cage framework, then runs the steps for each chosen item.
+
+### Base persona
+
 1. **Read the setup.** The agent inspects the environment itself, like an installer. The user is never asked to explain their setup. Where a custom persona lives depends on the setup, and the agent finds it here.
 2. **Check for an existing persona.** The agent identifies any persona already loaded and which file it comes from, and reports it before installing.
-3. **Offer to change the Source of Truth order.** The install asks whether the user wants to change that section of the persona template. Keeping it as is is preferred; changing it is only an option.
-4. **Suggest in preference order.** Each option needs the user's consent.
+3. **Suggest in preference order.** Each option needs the user's consent.
    1. Non-committed. If the user can already customize (a personal customization file exists), install there. If not, ask whether to generate one.
    2. Committed. Bake the persona into the repository.
-5. **Cloud env.** A personal dotenv can never be reached from a cloud env. The agent tells the user this limitation and what they have to do to get their persona there, using the instructions in [README.MD › Installing the persona in a cloud agent](../../README.MD#installing-the-persona-in-a-cloud-agent).
-6. **Re-run.** Running the install again repeats the whole flow. The persona at the chosen location is replaced in place, never appended a second time.
+4. **Cloud env.** A personal dotenv can never be reached from a cloud env. The agent tells the user this limitation and what they have to do to get their persona there, using the instructions in [README.md › Installing the persona in a cloud agent](../../README.md#installing-the-persona-in-a-cloud-agent).
+5. **Re-run.** Running the install again repeats the whole flow. The persona at the chosen location is replaced in place, never appended a second time.
+
+### Cage framework
+
+1. **Look for an existing cage.** The agent checks whether the repo's `AGENTS.md` (or `CLAUDE.md`) has a reference to how to run the cage, and reports it.
+2. **Offer to change the cage template.** Keeping it as is is preferred; changing it is only an option.
+3. **Write.** With the user's consent, the cage goes into that file between `rabber-dacker:cage` markers.
