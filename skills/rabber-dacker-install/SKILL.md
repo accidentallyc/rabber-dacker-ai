@@ -55,18 +55,21 @@ Installs the cage: a repository shape the agent must adhere to and the human con
         1. the current repo with none of the cage defaults, its own files filling the tiers
         2. the current repo with the cage defaults installed
       - None found → ask the author explicitly.
-2. **Offer to change the template.** Keeping it as is is preferred; this is only an option.
+2. **Ask where the cage lives.**
+   - In the repo (default): the repo's `AGENTS.md` (or `CLAUDE.md`)
+   - With the persona: the same file as the persona, for an author who is not the sole maintainer of the repo
+3. **Offer to change the template.** Keeping it as is is preferred; this is only an option.
    If the author wants changes, ask about each tier:
    - *NO AGENT WRITE*: which files are your highest-level source docs, the ones you must _always_ review? Prefer business-oriented or high-level docs, leaving implementation to agents. If the answer departs from this, warn that it departs from the repository philosophy: https://github.com/accidentallyc/rabber-dacker-ai#readme
    - *REQUIRE APPROVAL*: which files help shape the repository and should always be co-authored with a human?
    - *WRITE THEN INFORM*: what is free-write for agents but important enough that you want to be informed of changes?
-3. **Write** it to that file with the author's consent, between markers:
+4. **Write** it to the chosen place with the author's consent, between markers:
    ```
    <!-- rabber-dacker:cage:start -->
    ...cage...
    <!-- rabber-dacker:cage:end -->
    ```
-   <!-- assumption: the cage shapes the repo, so it goes in the repo's own file, not a personal one -->
+   <!-- assumption: the cage keeps its own markers next to the persona, so re-running one does not overwrite the other -->
 
 ## Re-running
 

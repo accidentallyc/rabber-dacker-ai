@@ -48,7 +48,7 @@ npx skills add accidentallyc/rabber-dacker-ai
 Then run `/rabber-dacker-install` in your agent. It asks whether you want the persona or the cage framework.
 
 - **Persona:** it reads your setup and suggests where to install it
-- **Cage framework:** it goes in your repo's `AGENTS.md` or `CLAUDE.md`
+- **Cage framework:** it goes in your repo's `AGENTS.md` or `CLAUDE.md` by default, or with your persona if you are not the sole maintainer
 
 ### Installing the persona in a cloud agent
 
@@ -77,6 +77,8 @@ curl -fsSL https://raw.githubusercontent.com/accidentallyc/rabber-dacker-ai/refs
 ### Installing the cage in a cloud agent
 
 The steps above only bring in the persona. Install the cage with `/rabber-dacker-install` and commit it, so it comes with the repo.
+
+If you keep the cage with your persona, add [cage.md](https://github.com/accidentallyc/rabber-dacker-ai/blob/master/skills/rabber-dacker-install/docs/templates/cage.md) the same way you added the persona.
 
 ## Design Philosophy
 
